@@ -1,3 +1,4 @@
+import { EntryPortal } from "@/components/EntryPortal";
 import { Header } from "@/components/Header";
 import { HeroSection } from "@/components/HeroSection";
 import { AboutSection } from "@/components/AboutSection";
@@ -8,6 +9,7 @@ import { ContactFooter } from "@/components/ContactFooter";
 export default function HomePage() {
   return (
     <>
+      <EntryPortal />
       <Header />
       <main id="conteudo-principal">
         <HeroSection />
