@@ -169,7 +169,7 @@ export const STUDIO_CONTENT: {
       title: "Design de sobrancelhas",
       description:
         "Valorização do formato natural do rosto através de um design personalizado.",
-      image: "/images/servicos/01-design-sobrancelhas.svg",
+      image: "/images/servicos/01-design-sobrancelhas.jpg",
       imageAlt: "Design de sobrancelhas — Studio Antoniele Santos",
       whatsappMessage:
         "Olá, Antoniele! Gostaria de agendar um horário para Design de sobrancelhas.",
@@ -180,7 +180,7 @@ export const STUDIO_CONTENT: {
       title: "Design de sobrancelhas com henna",
       description:
         "Definição e preenchimento das sobrancelhas com henna.",
-      image: "/images/servicos/02-design-henna.svg",
+      image: "/images/servicos/02-design-henna.jpg",
       imageAlt: "Design de sobrancelhas com henna — Studio Antoniele Santos",
       whatsappMessage:
         "Olá, Antoniele! Gostaria de agendar um horário para Design de sobrancelhas com henna.",
@@ -191,7 +191,7 @@ export const STUDIO_CONTENT: {
       title: "Design de sobrancelhas com tintura",
       description:
         "Realce dos fios com coloração específica para sobrancelhas.",
-      image: "/images/servicos/03-design-tintura.svg",
+      image: "/images/servicos/01-design-sobrancelhas.jpg",
       imageAlt: "Design de sobrancelhas com tintura — Studio Antoniele Santos",
       whatsappMessage:
         "Olá, Antoniele! Gostaria de agendar um horário para Design de sobrancelhas com tintura.",
@@ -202,7 +202,7 @@ export const STUDIO_CONTENT: {
       title: "Brow Lamination",
       description:
         "Técnica que alinha e proporciona um efeito de sobrancelhas mais preenchidas e organizadas.",
-      image: "/images/servicos/04-brow-lamination.svg",
+      image: "/images/servicos/04-brow-lamination.jpg",
       imageAlt: "Brow Lamination — Studio Antoniele Santos",
       whatsappMessage:
         "Olá, Antoniele! Gostaria de agendar um horário para Brow Lamination.",
@@ -213,7 +213,7 @@ export const STUDIO_CONTENT: {
       title: "Lash Lifting",
       description:
         "Realce da curvatura natural dos cílios, proporcionando um olhar mais destacado.",
-      image: "/images/servicos/05-lash-lifting.svg",
+      image: "/images/servicos/05-lash-lifting.jpg",
       imageAlt: "Lash Lifting — Studio Antoniele Santos",
       whatsappMessage:
         "Olá, Antoniele! Gostaria de agendar um horário para Lash Lifting.",
@@ -223,7 +223,7 @@ export const STUDIO_CONTENT: {
       number: "06",
       title: "Depilação de buço com cera quente",
       description: "Remoção dos pelos da região do buço.",
-      image: "/images/servicos/06-depilacao-buco.svg",
+      image: "/images/servicos/06-depilacao-buco.jpg",
       imageAlt: "Depilação de buço com cera quente — Studio Antoniele Santos",
       whatsappMessage:
         "Olá, Antoniele! Gostaria de agendar um horário para Depilação de buço com cera quente.",
@@ -234,7 +234,7 @@ export const STUDIO_CONTENT: {
       title: "Depilação facial com cera quente",
       description:
         "Remoção dos pelos faciais com cuidado e precisão.",
-      image: "/images/servicos/07-depilacao-facial.svg",
+      image: "/images/servicos/07-depilacao-facial.jpg",
       imageAlt: "Depilação facial com cera quente — Studio Antoniele Santos",
       whatsappMessage:
         "Olá, Antoniele! Gostaria de agendar um horário para Depilação facial com cera quente.",
@@ -245,7 +245,7 @@ export const STUDIO_CONTENT: {
       title: "Extensão de cílios",
       description:
         "Realce do olhar através da aplicação de extensões de cílios.",
-      image: "/images/servicos/08-extensao-cilios.svg",
+      image: "/images/servicos/08-extensao-cilios.jpg",
       imageAlt: "Extensão de cílios — Studio Antoniele Santos",
       whatsappMessage:
         "Olá, Antoniele! Gostaria de agendar um horário para Extensão de cílios.",
