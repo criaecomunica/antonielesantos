@@ -1,14 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Marcellus, Plus_Jakarta_Sans } from "next/font/google";
+import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { SITE_CONFIG } from "@/data/site-config";
 import { AnalyticsScripts } from "@/components/AnalyticsScripts";
 
-const marcellus = Marcellus({
+const playfair = Playfair_Display({
   subsets: ["latin"],
-  weight: "400",
-  style: "normal",
-  variable: "--font-marcellus",
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-playfair",
   display: "swap",
 });
 
@@ -77,7 +77,7 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
-      className={`${marcellus.variable} ${jakarta.variable}`}
+      className={`${playfair.variable} ${jakarta.variable}`}
     >
       <body className="min-h-screen bg-offwhite text-cacau font-sans antialiased">
         <a
