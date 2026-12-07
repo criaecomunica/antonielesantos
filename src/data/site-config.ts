@@ -15,16 +15,6 @@ export interface ServiceItem {
   whatsappMessage: string;
 }
 
-export interface GalleryItem {
-  id: string;
-  title: string;
-  category: "Antes e Depois" | "Brow Lamination" | "Lash Lifting" | "Extensão de Cílios" | "Atendimentos";
-  caption: string;
-  image: string;
-  imageAlt: string;
-  aspect?: "portrait" | "square";
-}
-
 export interface CourseModule {
   id: string;
   number: string;
@@ -259,69 +249,6 @@ export const STUDIO_CONTENT: {
         "Olá, Antoniele! Gostaria de agendar um horário para Extensão de cílios.",
     },
   ],
-};
-
-export const GALLERY_CONTENT = {
-  eyebrow: "PORTFÓLIO & RESULTADOS",
-  title: "Resultados que expressam técnica e naturalidade.",
-  subtitle:
-    "Espaço preparado para fotografias reais de atendimentos. Clique em qualquer imagem para ampliar.",
-  items: [
-    {
-      id: "res-antes-depois",
-      title: "Antes e Depois de Sobrancelhas",
-      category: "Antes e Depois",
-      caption: "Mapeamento personalizado respeitando a harmonia facial.",
-      image: "/images/galeria/01-antes-depois-sobrancelhas.svg",
-      imageAlt: "Antes e depois de Design de Sobrancelhas — espaço para foto real",
-      aspect: "portrait",
-    },
-    {
-      id: "res-brow-lamination",
-      title: "Brow Lamination",
-      category: "Brow Lamination",
-      caption: "Fios alinhados, textura natural e preenchimento sutil.",
-      image: "/images/galeria/02-brow-lamination.svg",
-      imageAlt: "Resultado de Brow Lamination — espaço para foto real",
-      aspect: "portrait",
-    },
-    {
-      id: "res-lash-lifting",
-      title: "Lash Lifting",
-      category: "Lash Lifting",
-      caption: "Curvatura natural dos cílios para um olhar leve e definido.",
-      image: "/images/galeria/03-lash-lifting.svg",
-      imageAlt: "Resultado de Lash Lifting — espaço para foto real",
-      aspect: "portrait",
-    },
-    {
-      id: "res-extensao-cilios",
-      title: "Extensão de Cílios",
-      category: "Extensão de Cílios",
-      caption: "Aplicação precisa com leveza e acabamento elegante.",
-      image: "/images/galeria/04-extensao-cilios.svg",
-      imageAlt: "Resultado de Extensão de Cílios — espaço para foto real",
-      aspect: "portrait",
-    },
-    {
-      id: "res-design-henna",
-      title: "Design com Henna & Tintura",
-      category: "Atendimentos",
-      caption: "Definição equilibrada para realçar a expressão do olhar.",
-      image: "/images/galeria/05-atendimentos-henna.svg",
-      imageAlt: "Atendimento de Design com Henna — espaço para foto real",
-      aspect: "portrait",
-    },
-    {
-      id: "res-atendimento-studio",
-      title: "Atendimento no Studio",
-      category: "Atendimentos",
-      caption: "Cuidado individualizado em ambiente acolhedor.",
-      image: "/images/galeria/06-atendimento-studio.svg",
-      imageAlt: "Atendimento no Studio Antoniele Santos — espaço para foto real",
-      aspect: "portrait",
-    },
-  ] satisfies GalleryItem[],
 };
 
 export const COURSE_CONTENT = {
