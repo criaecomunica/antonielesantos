@@ -55,8 +55,8 @@ export const SITE_CONFIG = {
    * Enquanto vazio, os botões continuam abrindo o WhatsApp com a mensagem pronta.
    */
   contact: {
-    whatsappNumber: "",
-    whatsappDisplay: "WhatsApp a configurar",
+    whatsappNumber: "5547996734296",
+    whatsappDisplay: "(47) 99673-4296",
     whatsappDefaultMessage:
       "Olá, Antoniele! Gostaria de agendar um horário no Studio.",
     whatsappCourseMessage:
@@ -65,12 +65,13 @@ export const SITE_CONFIG = {
     courseEnrollmentUrl: "",
     instagramHandle: "@antonielesantos",
     instagramUrl: "",
-    addressLine: "Endereço do studio a informar",
-    cityLine: "Cidade / Estado a informar",
+    addressLine: "Localização do Studio",
+    cityLine: "Consulte a rota exata pelo Google Maps",
     hours: "Horários de atendimento a informar",
-    /** Cole aqui a URL de incorporação (embed) do Google Maps quando disponível */
-    googleMapsEmbedUrl: "",
-    googleMapsLink: "",
+    /** URL de incorporação (embed) do Google Maps */
+    googleMapsEmbedUrl:
+      "https://maps.google.com/maps?q=-27.0209174,-48.598695&z=16&output=embed",
+    googleMapsLink: "https://maps.app.goo.gl/fhMRYKjBKMTKFpt87",
   },
 
   tracking: {

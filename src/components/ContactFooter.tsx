@@ -128,6 +128,16 @@ export function ContactFooter() {
                       <p className="text-sm text-taupe-escuro">
                         {contact.cityLine}
                       </p>
+                      {contact.googleMapsLink ? (
+                        <a
+                          href={contact.googleMapsLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-1.5 inline-block text-xs font-medium uppercase tracking-[0.16em] text-taupe underline underline-offset-4 hover:text-taupe-escuro transition-colors"
+                        >
+                          Abrir no Google Maps
+                        </a>
+                      ) : null}
                     </div>
                   </div>
 
