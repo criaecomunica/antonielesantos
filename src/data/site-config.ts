@@ -24,13 +24,6 @@ export interface CourseModule {
   isEditable?: boolean;
 }
 
-export interface TestimonialItem {
-  id: string;
-  name: string;
-  role: string;
-  quote: string;
-}
-
 /**
  * ============================================================================
  * CONFIGURAÇÃO CENTRAL DA LANDING PAGE — ANTONIELE SANTOS
@@ -325,35 +318,6 @@ export const COURSE_CONTENT = {
       isEditable: true,
     },
   ] satisfies CourseModule[],
-  instructor: {
-    eyebrow: "SUA INSTRUTORA",
-    title: "Aprenda com quem vive a profissão.",
-    image: "/images/antoniele-sobre.jpg",
-    imageAlt: "Antoniele Santos em papel de instrutora",
-    pillars: [
-      {
-        title: "Experiência prática de studio",
-        text: "Conhecimento construído no atendimento real de clientes, trazendo segurança para situações do dia a dia profissional.",
-      },
-      {
-        title: "Paixão pela área da beleza",
-        text: "Dedicação genuína a cada procedimento e ao impacto positivo que um trabalho bem feito gera na autoestima.",
-      },
-      {
-        title: "Metodologia de ensino clara",
-        text: "Conteúdo organizado em etapas progressivas para facilitar a compreensão e a aplicação prática.",
-      },
-      {
-        title: "Compromisso com novas profissionais",
-        text: "Direcionamento pensado para apoiar quem deseja desenvolver suas habilidades com ética, postura e qualidade.",
-      },
-    ],
-    /**
-     * Espaço preparado para depoimentos reais de alunas.
-     * Adicione objetos no array abaixo quando os depoimentos forem disponibilizados.
-     */
-    testimonials: [] as TestimonialItem[],
-  },
   conversionBanner: {
     title: "Seu próximo passo na área da beleza começa aqui.",
     text: "Conheça o curso da Antoniele Santos e dê o primeiro passo para desenvolver suas habilidades e construir novas oportunidades profissionais.",
