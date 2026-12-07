@@ -67,7 +67,8 @@ export const SITE_CONFIG = {
     instagramUrl: "https://www.instagram.com/neli.naildesigner",
     addressLine: "Localização do Studio",
     cityLine: "Consulte a rota exata pelo Google Maps",
-    hours: "Horários de atendimento a informar",
+    hours:
+      "Terça a sexta: 08h às 20h · Sábado: 09h às 17h · Domingo e segunda: Fechado",
     /** URL de incorporação (embed) do Google Maps */
     googleMapsEmbedUrl:
       "https://maps.google.com/maps?q=-27.0209174,-48.598695&z=16&output=embed",
