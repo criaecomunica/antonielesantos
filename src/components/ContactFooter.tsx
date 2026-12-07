@@ -48,7 +48,7 @@ export function ContactFooter() {
                         origin: "contact_section",
                       })
                     }
-                    className="inline-flex items-center justify-center bg-taupe px-7 py-4 text-xs font-medium uppercase tracking-[0.2em] text-branco transition-all duration-300 hover:bg-taupe-escuro"
+                    className="inline-flex items-center justify-center rounded-full bg-taupe px-7 py-4 text-xs font-medium uppercase tracking-[0.2em] text-branco transition-all duration-300 hover:-translate-y-0.5 hover:bg-taupe-escuro"
                   >
                     {CONTACT_CONTENT.studioCta}
                   </a>
@@ -61,7 +61,7 @@ export function ContactFooter() {
                         origin: "contact_section",
                       })
                     }
-                    className="inline-flex items-center justify-center border border-taupe-borda bg-nude/50 px-7 py-4 text-xs font-medium uppercase tracking-[0.2em] text-cacau transition-all duration-300 hover:border-taupe hover:bg-nude"
+                    className="inline-flex items-center justify-center rounded-full border border-taupe-borda bg-nude/50 px-7 py-4 text-xs font-medium uppercase tracking-[0.2em] text-cacau transition-all duration-300 hover:-translate-y-0.5 hover:border-taupe hover:bg-nude"
                   >
                     {CONTACT_CONTENT.courseCta}
                   </a>
@@ -72,7 +72,9 @@ export function ContactFooter() {
               <Reveal delay={0.14}>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-4 border-t border-taupe-borda/55">
                   <div className="flex items-start gap-3.5">
-                    <MessageCircle className="h-5 w-5 text-taupe shrink-0 mt-0.5" />
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-nude/75 border border-taupe-borda/50 text-taupe shrink-0">
+                      <MessageCircle className="h-4.5 w-4.5" />
+                    </span>
                     <div>
                       <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-taupe">
                         WhatsApp
@@ -89,7 +91,9 @@ export function ContactFooter() {
                   </div>
 
                   <div className="flex items-start gap-3.5">
-                    <Instagram className="h-5 w-5 text-taupe shrink-0 mt-0.5" />
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-nude/75 border border-taupe-borda/50 text-taupe shrink-0">
+                      <Instagram className="h-4.5 w-4.5" />
+                    </span>
                     <div>
                       <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-taupe">
                         Instagram
@@ -117,7 +121,9 @@ export function ContactFooter() {
                   </div>
 
                   <div className="flex items-start gap-3.5">
-                    <MapPin className="h-5 w-5 text-taupe shrink-0 mt-0.5" />
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-nude/75 border border-taupe-borda/50 text-taupe shrink-0">
+                      <MapPin className="h-4.5 w-4.5" />
+                    </span>
                     <div>
                       <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-taupe">
                         Endereço do Studio
@@ -142,7 +148,9 @@ export function ContactFooter() {
                   </div>
 
                   <div className="flex items-start gap-3.5">
-                    <Clock className="h-5 w-5 text-taupe shrink-0 mt-0.5" />
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-nude/75 border border-taupe-borda/50 text-taupe shrink-0">
+                      <Clock className="h-4.5 w-4.5" />
+                    </span>
                     <div>
                       <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-taupe">
                         Horários de Atendimento
@@ -159,17 +167,17 @@ export function ContactFooter() {
             {/* Espaço preparado para o Mapa do Google Maps */}
             <div className="lg:col-span-6">
               <Reveal delay={0.12}>
-                <div className="border border-taupe-borda/70 bg-nude/40 p-3 sm:p-4">
+                <div className="rounded-[2rem] border border-taupe-borda/60 bg-nude/45 p-3 sm:p-4 shadow-[0_20px_50px_-30px_rgba(62,47,38,0.16)]">
                   {contact.googleMapsEmbedUrl ? (
                     <iframe
                       src={contact.googleMapsEmbedUrl}
                       title="Localização do Studio Antoniele Santos"
                       loading="lazy"
                       referrerPolicy="no-referrer-when-downgrade"
-                      className="h-80 sm:h-96 w-full border-0"
+                      className="h-80 sm:h-96 w-full rounded-[1.5rem] border-0"
                     />
                   ) : (
-                    <div className="flex h-80 sm:h-96 flex-col items-center justify-center bg-nude px-6 text-center border border-taupe-borda/40">
+                    <div className="flex h-80 sm:h-96 flex-col items-center justify-center rounded-[1.5rem] bg-nude px-6 text-center border border-taupe-borda/40">
                       <MapPin className="h-7 w-7 text-taupe" />
                       <p className="mt-4 font-editorial text-2xl text-cacau">
                         Mapa do Google Maps

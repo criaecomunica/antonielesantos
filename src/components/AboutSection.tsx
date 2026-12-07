@@ -14,8 +14,8 @@ export function AboutSection() {
           {/* Retrato da Profissional */}
           <div className="lg:col-span-5">
             <Reveal>
-              <div className="border border-taupe-borda/70 bg-offwhite p-3 sm:p-4">
-                <div className="aspect-[3/4] w-full overflow-hidden bg-linho">
+              <div className="rounded-[2rem] border border-taupe-borda/60 bg-offwhite p-3 sm:p-4 shadow-[0_20px_50px_-30px_rgba(62,47,38,0.16)]">
+                <div className="aspect-[3/4] w-full overflow-hidden rounded-[1.5rem] bg-linho">
                   <img
                     src={ABOUT_CONTENT.image}
                     alt={ABOUT_CONTENT.imageAlt}
@@ -23,7 +23,7 @@ export function AboutSection() {
                     className="h-full w-full object-cover object-top"
                   />
                 </div>
-                <div className="mt-3 flex items-center justify-between border-t border-taupe-borda/45 pt-3 px-1">
+                <div className="mt-3.5 flex items-center justify-between border-t border-taupe-borda/45 pt-3 px-2">
                   <span className="text-[11px] uppercase tracking-[0.18em] text-taupe-escuro">
                     {ABOUT_CONTENT.experienceLabel}
                   </span>
@@ -94,7 +94,7 @@ export function AboutSection() {
                   {ABOUT_CONTENT.differentials.map((item, idx) => (
                     <div
                       key={item.title}
-                      className="border border-taupe-borda/60 bg-offwhite p-5 transition-colors duration-300 hover:border-taupe"
+                      className="rounded-3xl border border-taupe-borda/55 bg-offwhite p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-taupe"
                     >
                       <span className="font-editorial italic text-xl text-taupe">
                         0{idx + 1}

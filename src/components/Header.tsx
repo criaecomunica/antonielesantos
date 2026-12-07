@@ -82,7 +82,7 @@ export function Header() {
             onClick={() =>
               trackConversion("schedule_studio", { origin: "header" })
             }
-            className="inline-flex items-center justify-center border border-taupe bg-taupe px-6 py-3 text-[11px] font-medium uppercase tracking-[0.18em] text-branco transition-all duration-300 hover:bg-taupe-escuro hover:border-taupe-escuro"
+            className="inline-flex items-center justify-center rounded-full border border-taupe bg-taupe px-6 py-3 text-[11px] font-medium uppercase tracking-[0.18em] text-branco transition-all duration-300 hover:-translate-y-0.5 hover:bg-taupe-escuro hover:border-taupe-escuro"
           >
             AGENDAR HORÁRIO
           </a>
@@ -95,7 +95,7 @@ export function Header() {
           aria-expanded={mobileOpen}
           aria-controls="menu-mobile"
           aria-label={mobileOpen ? "Fechar menu" : "Abrir menu"}
-          className="inline-flex lg:hidden items-center justify-center p-2.5 text-cacau border border-taupe-borda/70 bg-nude/50 transition-colors hover:bg-nude"
+          className="inline-flex lg:hidden items-center justify-center rounded-full p-2.5 text-cacau border border-taupe-borda/70 bg-nude/60 transition-colors hover:bg-nude"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -132,14 +132,14 @@ export function Header() {
                 trackConversion("schedule_studio", { origin: "mobile_menu" });
                 setMobileOpen(false);
               }}
-              className="flex w-full items-center justify-center bg-taupe px-6 py-4 text-xs font-medium uppercase tracking-[0.2em] text-branco transition-colors hover:bg-taupe-escuro"
+              className="flex w-full items-center justify-center rounded-full bg-taupe px-6 py-4 text-xs font-medium uppercase tracking-[0.2em] text-branco transition-colors hover:bg-taupe-escuro"
             >
               AGENDAR HORÁRIO
             </a>
             <a
               href="#curso"
               onClick={() => setMobileOpen(false)}
-              className="flex w-full items-center justify-center border border-taupe-borda px-6 py-4 text-xs font-medium uppercase tracking-[0.2em] text-cacau transition-colors hover:border-taupe hover:text-taupe"
+              className="flex w-full items-center justify-center rounded-full border border-taupe-borda px-6 py-4 text-xs font-medium uppercase tracking-[0.2em] text-cacau transition-colors hover:border-taupe hover:text-taupe"
             >
               CONHEÇA O CURSO
             </a>

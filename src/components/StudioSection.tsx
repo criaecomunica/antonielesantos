@@ -137,7 +137,7 @@ export function StudioSection() {
               <div
                 role="listbox"
                 aria-label="Serviços do Studio Antoniele Santos"
-                className="divide-y divide-taupe-borda/55 border-y border-taupe-borda/55"
+                className="space-y-1.5"
               >
                 {STUDIO_CONTENT.services.map((service, idx) => {
                   const isSelected = idx === activeServiceIndex;
@@ -148,22 +148,13 @@ export function StudioSection() {
                       role="option"
                       aria-selected={isSelected}
                       onClick={() => handleSelectService(idx)}
-                      className={`group relative flex w-full items-center justify-between gap-4 py-4 sm:py-4.5 px-2 sm:px-3 text-left transition-all duration-300 ${
+                      className={`group relative flex w-full items-center justify-between gap-4 rounded-2xl py-3.5 sm:py-4 px-4 sm:px-5 text-left transition-all duration-300 ${
                         isSelected
-                          ? "bg-nude/70"
-                          : "hover:bg-nude/35"
+                          ? "bg-nude/85 border border-taupe-borda/70"
+                          : "border border-transparent hover:bg-nude/45"
                       }`}
                     >
-                      <span
-                        aria-hidden="true"
-                        className={`absolute left-0 top-2 bottom-2 w-0.5 transition-all duration-300 ${
-                          isSelected
-                            ? "bg-taupe opacity-100"
-                            : "bg-taupe-borda opacity-0 group-hover:opacity-60"
-                        }`}
-                      />
-
-                      <div className="flex items-baseline gap-3.5 pl-2">
+                      <div className="flex items-baseline gap-3.5">
                         <span
                           className={`font-editorial italic text-base transition-colors duration-300 ${
                             isSelected
@@ -201,12 +192,12 @@ export function StudioSection() {
           {/* COLUNA DIREITA — Carrossel Grande de Fotografias */}
           <div className="lg:col-span-7">
             <Reveal delay={0.12}>
-              <div className="border border-taupe-borda/65 bg-nude/35 p-3 sm:p-5">
+              <div className="rounded-[2rem] border border-taupe-borda/60 bg-nude/45 p-3.5 sm:p-5 shadow-[0_20px_50px_-30px_rgba(62,47,38,0.16)]">
                 {/* Área de fotografia com proporção consistente e swipe no mobile */}
                 <div
                   onTouchStart={handleTouchStart}
                   onTouchEnd={handleTouchEnd}
-                  className="relative aspect-[4/5] sm:aspect-[5/5.5] lg:aspect-[4/4.6] w-full overflow-hidden bg-nude select-none touch-pan-y"
+                  className="relative aspect-[4/5] sm:aspect-[5/5.5] lg:aspect-[4/4.6] w-full overflow-hidden rounded-[1.5rem] bg-nude select-none touch-pan-y"
                 >
                   <AnimatePresence initial={false} mode="wait">
                     <motion.div
@@ -240,7 +231,7 @@ export function StudioSection() {
                       type="button"
                       onClick={handlePrev}
                       aria-label="Procedimento anterior"
-                      className="pointer-events-auto inline-flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center bg-offwhite/90 text-cacau border border-taupe-borda/70 backdrop-blur-xs transition-all duration-200 hover:bg-taupe hover:text-branco hover:border-taupe"
+                      className="pointer-events-auto inline-flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-offwhite/90 text-cacau border border-taupe-borda/70 backdrop-blur-xs transition-all duration-200 hover:scale-105 hover:bg-taupe hover:text-branco hover:border-taupe"
                     >
                       <ChevronLeft className="h-5 w-5" />
                     </button>
@@ -248,21 +239,21 @@ export function StudioSection() {
                       type="button"
                       onClick={handleNext}
                       aria-label="Próximo procedimento"
-                      className="pointer-events-auto inline-flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center bg-offwhite/90 text-cacau border border-taupe-borda/70 backdrop-blur-xs transition-all duration-200 hover:bg-taupe hover:text-branco hover:border-taupe"
+                      className="pointer-events-auto inline-flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-offwhite/90 text-cacau border border-taupe-borda/70 backdrop-blur-xs transition-all duration-200 hover:scale-105 hover:bg-taupe hover:text-branco hover:border-taupe"
                     >
                       <ChevronRight className="h-5 w-5" />
                     </button>
                   </div>
 
                   {/* Contador discreto no canto superior */}
-                  <span className="absolute left-3.5 top-3.5 bg-offwhite/90 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.2em] text-taupe-escuro border border-taupe-borda/60">
+                  <span className="absolute left-3.5 top-3.5 rounded-full bg-offwhite/90 px-3.5 py-1 text-[10px] font-medium uppercase tracking-[0.2em] text-taupe-escuro border border-taupe-borda/60">
                     {String(activeSlideIndex + 1).padStart(2, "0")} /{" "}
                     {String(slides.length).padStart(2, "0")}
                   </span>
                 </div>
 
                 {/* Rodapé do carrossel: descrição do procedimento selecionado, indicadores e CTA */}
-                <div className="mt-4 sm:mt-5 space-y-5 px-1">
+                <div className="mt-4 sm:mt-5 space-y-5 px-2">
                   {/* Indicadores de posição */}
                   <div className="flex flex-wrap items-center justify-between gap-4">
                     <div
@@ -280,7 +271,7 @@ export function StudioSection() {
                             aria-selected={isActive}
                             aria-label={`Ver ${slide.service.title}`}
                             onClick={() => goToSlide(idx)}
-                            className={`h-1.5 transition-all duration-300 ${
+                            className={`h-1.5 rounded-full transition-all duration-300 ${
                               isActive
                                 ? "w-7 bg-taupe"
                                 : "w-2 bg-taupe-borda hover:bg-taupe-suave"
@@ -318,7 +309,7 @@ export function StudioSection() {
                           service: activeService.title,
                         })
                       }
-                      className="inline-flex shrink-0 items-center justify-center gap-2.5 bg-taupe px-6 py-3.5 text-[11px] font-medium uppercase tracking-[0.18em] text-branco transition-all duration-300 hover:bg-taupe-escuro"
+                      className="inline-flex shrink-0 items-center justify-center gap-2.5 rounded-full bg-taupe px-7 py-3.5 text-[11px] font-medium uppercase tracking-[0.18em] text-branco transition-all duration-300 hover:-translate-y-0.5 hover:bg-taupe-escuro"
                     >
                       <span>{STUDIO_CONTENT.ctaLabel}</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />

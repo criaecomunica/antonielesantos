@@ -42,13 +42,13 @@ export function HeroSection() {
               <div className="flex flex-col sm:flex-row gap-4 pt-2">
                 <a
                   href="#studio"
-                  className="inline-flex items-center justify-center bg-taupe px-8 py-4 text-xs font-medium uppercase tracking-[0.2em] text-branco transition-all duration-300 hover:bg-taupe-escuro"
+                  className="inline-flex items-center justify-center rounded-full bg-taupe px-8 py-4 text-xs font-medium uppercase tracking-[0.2em] text-branco transition-all duration-300 hover:-translate-y-0.5 hover:bg-taupe-escuro"
                 >
                   {HERO_CONTENT.primaryCta}
                 </a>
                 <a
                   href="#curso"
-                  className="inline-flex items-center justify-center border border-taupe-borda bg-nude/50 px-8 py-4 text-xs font-medium uppercase tracking-[0.2em] text-cacau transition-all duration-300 hover:border-taupe hover:bg-nude"
+                  className="inline-flex items-center justify-center rounded-full border border-taupe-borda bg-nude/50 px-8 py-4 text-xs font-medium uppercase tracking-[0.2em] text-cacau transition-all duration-300 hover:-translate-y-0.5 hover:border-taupe hover:bg-nude"
                 >
                   {HERO_CONTENT.secondaryCta}
                 </a>
@@ -85,15 +85,15 @@ export function HeroSection() {
           <div className="lg:col-span-5">
             <Reveal delay={0.14} y={24}>
               <div className="relative mx-auto max-w-md lg:max-w-none">
-                <div className="border border-taupe-borda/70 bg-nude p-3 sm:p-4">
-                  <div className="relative aspect-[3/4] w-full overflow-hidden bg-linho">
+                <div className="rounded-[2rem] border border-taupe-borda/60 bg-nude/85 p-3 sm:p-4 shadow-[0_20px_50px_-30px_rgba(62,47,38,0.18)]">
+                  <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[1.5rem] bg-linho">
                     <img
                       src={HERO_CONTENT.image}
                       alt={HERO_CONTENT.imageAlt}
                       className="h-full w-full object-cover object-top transition-transform duration-700 hover:scale-[1.02]"
                     />
                   </div>
-                  <div className="flex items-center justify-between pt-3 px-1">
+                  <div className="flex items-center justify-between pt-3.5 px-2">
                     <span className="text-[11px] uppercase tracking-[0.18em] text-taupe-escuro">
                       Antoniele Santos
                     </span>

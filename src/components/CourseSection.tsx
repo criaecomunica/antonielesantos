@@ -24,7 +24,7 @@ export function CourseSection() {
             {/* Texto e Proposta de Formação */}
             <div className="lg:col-span-7 space-y-7">
               <Reveal>
-                <span className="inline-block border border-branco/35 bg-branco/10 px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.2em] text-nude">
+                <span className="inline-block rounded-full border border-branco/35 bg-branco/10 px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.2em] text-nude">
                   {COURSE_CONTENT.eyebrow}
                 </span>
               </Reveal>
@@ -92,7 +92,7 @@ export function CourseSection() {
                         origin: "course_hero",
                       })
                     }
-                    className="inline-flex items-center justify-center gap-3 bg-nude px-8 py-4 text-xs font-medium uppercase tracking-[0.2em] text-cacau transition-all duration-300 hover:bg-branco"
+                    className="inline-flex items-center justify-center gap-3 rounded-full bg-nude px-8 py-4 text-xs font-medium uppercase tracking-[0.2em] text-cacau transition-all duration-300 hover:-translate-y-0.5 hover:bg-branco"
                   >
                     <span>{COURSE_CONTENT.ctaLabel}</span>
                     <ArrowUpRight className="h-4 w-4" />
@@ -105,8 +105,8 @@ export function CourseSection() {
             <div className="lg:col-span-5">
               <Reveal delay={0.14}>
                 <div className="grid grid-cols-12 gap-4 items-end">
-                  <div className="col-span-7 border border-branco/30 bg-branco/10 p-2.5">
-                    <div className="aspect-[3/4] w-full overflow-hidden bg-nude">
+                  <div className="col-span-7 rounded-[1.75rem] border border-branco/30 bg-branco/10 p-2.5">
+                    <div className="aspect-[3/4] w-full overflow-hidden rounded-[1.25rem] bg-nude">
                       <img
                         src={COURSE_CONTENT.heroImage}
                         alt={COURSE_CONTENT.heroImageAlt}
@@ -115,8 +115,8 @@ export function CourseSection() {
                       />
                     </div>
                   </div>
-                  <div className="col-span-5 border border-branco/30 bg-branco/10 p-2.5">
-                    <div className="aspect-[4/5] w-full overflow-hidden bg-nude">
+                  <div className="col-span-5 rounded-[1.75rem] border border-branco/30 bg-branco/10 p-2.5">
+                    <div className="aspect-[4/5] w-full overflow-hidden rounded-[1.25rem] bg-nude">
                       <img
                         src={COURSE_CONTENT.materialsImage}
                         alt={COURSE_CONTENT.materialsImageAlt}
@@ -146,17 +146,24 @@ export function CourseSection() {
             </p>
           </Reveal>
 
-          <div className="mt-12 divide-y divide-taupe-borda/70 border-y border-taupe-borda/70 bg-offwhite/80">
+          <div className="mt-12 space-y-3">
             {COURSE_CONTENT.modules.map((mod) => {
               const isOpen = openModuleId === mod.id;
               return (
-                <div key={mod.id}>
+                <div
+                  key={mod.id}
+                  className={`rounded-3xl border transition-colors duration-300 ${
+                    isOpen
+                      ? "border-taupe/70 bg-offwhite"
+                      : "border-taupe-borda/60 bg-offwhite/80 hover:border-taupe-borda"
+                  }`}
+                >
                   <button
                     type="button"
                     onClick={() => toggleModule(mod.id)}
                     aria-expanded={isOpen}
                     aria-controls={`panel-${mod.id}`}
-                    className="flex w-full items-center justify-between gap-4 px-5 py-5 sm:px-8 sm:py-6 text-left transition-colors hover:bg-nude/40"
+                    className="flex w-full items-center justify-between gap-4 px-5 py-5 sm:px-8 sm:py-6 text-left"
                   >
                     <div className="flex flex-col sm:flex-row sm:items-baseline sm:gap-5">
                       <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-taupe shrink-0">
@@ -197,8 +204,8 @@ export function CourseSection() {
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">
               <Reveal>
-                <div className="border border-taupe-borda/70 bg-nude/60 p-3 sm:p-4">
-                  <div className="aspect-[3/4] w-full overflow-hidden bg-linho">
+                <div className="rounded-[2rem] border border-taupe-borda/60 bg-nude/60 p-3 sm:p-4 shadow-[0_20px_50px_-30px_rgba(62,47,38,0.16)]">
+                  <div className="aspect-[3/4] w-full overflow-hidden rounded-[1.5rem] bg-linho">
                     <img
                       src={COURSE_CONTENT.instructor.image}
                       alt={COURSE_CONTENT.instructor.imageAlt}
@@ -224,7 +231,7 @@ export function CourseSection() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 {COURSE_CONTENT.instructor.pillars.map((pillar, idx) => (
                   <Reveal key={pillar.title} delay={idx * 0.05}>
-                    <div className="h-full border border-taupe-borda/60 bg-nude/30 p-5 sm:p-6">
+                    <div className="h-full rounded-3xl border border-taupe-borda/55 bg-nude/35 p-5 sm:p-6 transition-colors duration-300 hover:border-taupe">
                       <span className="font-editorial italic text-xl text-taupe">
                         0{idx + 1}
                       </span>
@@ -250,7 +257,7 @@ export function CourseSection() {
                       {COURSE_CONTENT.instructor.testimonials.map((t) => (
                         <blockquote
                           key={t.id}
-                          className="border border-taupe-borda/60 bg-nude/30 p-5"
+                          className="rounded-3xl border border-taupe-borda/60 bg-nude/30 p-5"
                         >
                           <p className="text-sm italic text-cacau">
                             &ldquo;{t.quote}&rdquo;
@@ -262,7 +269,7 @@ export function CourseSection() {
                       ))}
                     </div>
                   ) : (
-                    <div className="mt-3 border border-dashed border-taupe-borda bg-nude/25 px-5 py-4 text-sm text-taupe-escuro">
+                    <div className="mt-3 rounded-2xl border border-dashed border-taupe-borda bg-nude/25 px-5 py-4 text-sm text-taupe-escuro">
                       Espaço reservado para os depoimentos de alunas assim que
                       forem disponibilizados.
                     </div>
@@ -297,7 +304,7 @@ export function CourseSection() {
                     origin: "course_conversion_banner",
                   })
                 }
-                className="inline-flex items-center justify-center gap-3 bg-taupe px-10 py-4 text-xs font-medium uppercase tracking-[0.2em] text-branco transition-all duration-300 hover:bg-taupe-escuro"
+                className="inline-flex items-center justify-center gap-3 rounded-full bg-taupe px-10 py-4 text-xs font-medium uppercase tracking-[0.2em] text-branco transition-all duration-300 hover:-translate-y-0.5 hover:bg-taupe-escuro"
               >
                 <span>{COURSE_CONTENT.conversionBanner.ctaLabel}</span>
                 <ArrowUpRight className="h-4 w-4" />
