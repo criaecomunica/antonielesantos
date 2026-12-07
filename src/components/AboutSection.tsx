@@ -25,7 +25,7 @@ export function AboutSection() {
                 </div>
                 <div className="mt-3.5 flex items-center justify-between border-t border-taupe-borda/45 pt-3 px-2">
                   <span className="text-[11px] uppercase tracking-[0.18em] text-taupe-escuro">
-                    {ABOUT_CONTENT.experienceLabel}
+                    Especialista em Unhas
                   </span>
                   <span className="font-editorial italic text-sm text-taupe">
                     Antoniele Santos
@@ -56,36 +56,8 @@ export function AboutSection() {
               </div>
             </Reveal>
 
-            {/* Tempo de experiência + Especializações */}
-            <Reveal delay={0.15}>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 border-y border-taupe-borda/55 py-6">
-                <div>
-                  <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-taupe">
-                    {ABOUT_CONTENT.experienceLabel}
-                  </p>
-                  <p className="mt-2 text-sm sm:text-base text-cacau">
-                    {ABOUT_CONTENT.experienceValue}
-                  </p>
-                </div>
-
-                <div>
-                  <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-taupe">
-                    Especializações
-                  </p>
-                  <ul className="mt-2 space-y-1.5 text-sm sm:text-base text-cacau">
-                    {ABOUT_CONTENT.specializations.map((spec) => (
-                      <li key={spec} className="flex items-center gap-2.5">
-                        <span className="h-1 w-1 rounded-full bg-taupe shrink-0" />
-                        <span>{spec}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </Reveal>
-
             {/* Diferenciais profissionais */}
-            <Reveal delay={0.2}>
+            <Reveal delay={0.15}>
               <div className="space-y-4">
                 <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-taupe">
                   Diferenciais Profissionais

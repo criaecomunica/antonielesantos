@@ -119,14 +119,6 @@ export const ABOUT_CONTENT = {
     "Antoniele Santos atua unindo olhar estético apurado, precisão técnica e atendimento acolhedor para valorizar a beleza natural de cada cliente.",
     "No studio e em sala de aula, seu trabalho é pautado pela atenção aos detalhes, respeito à individualidade de cada rosto e dedicação contínua ao aperfeiçoamento profissional.",
   ],
-  experienceLabel: "Trajetória & Experiência",
-  experienceValue: "Atuação dedicada à beleza e formação (editável)",
-  specializations: [
-    "Design de Sobrancelhas",
-    "Brow Lamination & Lash Lifting",
-    "Extensão de Cílios & Depilação Facial",
-    "Ensino e Formação Profissional",
-  ],
   differentials: [
     {
       title: "Visagismo individualizado",
