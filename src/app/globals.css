@@ -32,7 +32,7 @@
   --color-cacau: var(--cacau);
   --color-branco: var(--branco);
 
-  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-serif: var(--font-instrument), "Instrument Serif", Georgia, serif;
   --font-sans: var(--font-jakarta), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 }
 
@@ -71,17 +71,17 @@ body {
 .display-hero {
   font-family: var(--font-serif);
   font-weight: 400;
-  font-size: clamp(2.5rem, 5.2vw, 4.75rem);
+  font-size: clamp(2.65rem, 5.5vw, 5.1rem);
   line-height: 1.03;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.005em;
 }
 
 .display-section {
   font-family: var(--font-serif);
   font-weight: 400;
-  font-size: clamp(2rem, 3.8vw, 3.35rem);
-  line-height: 1.08;
-  letter-spacing: -0.015em;
+  font-size: clamp(2.15rem, 4vw, 3.6rem);
+  line-height: 1.07;
+  letter-spacing: -0.005em;
 }
 
 .editorial-eyebrow {
