@@ -117,7 +117,7 @@ export const ABOUT_CONTENT = {
   /** Texto provisório editável — substitua pela biografia oficial da Antoniele */
   bioParagraphs: [
     "Antoniele Santos atua unindo olhar estético apurado, precisão técnica e atendimento acolhedor para valorizar a beleza natural de cada cliente.",
-    "No studio e em sala de aula, seu trabalho é pautado pela atenção aos detalhes, respeito à individualidade de cada rosto e dedicação contínua ao aperfeiçoamento profissional.",
+    "No studio e no curso, seu trabalho é pautado pela atenção aos detalhes, respeito à individualidade de cada rosto e dedicação contínua ao aperfeiçoamento profissional.",
   ],
   differentials: [
     {
