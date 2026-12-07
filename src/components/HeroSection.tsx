@@ -7,22 +7,25 @@ export function HeroSection() {
   return (
     <section
       id="inicio"
-      className="relative overflow-hidden bg-[#F9F8F3] pt-10 pb-14 sm:pt-14 sm:pb-20 lg:py-20 xl:py-24 lg:min-h-[540px] flex items-center border-b border-taupe-borda/45"
+      className="relative overflow-hidden bg-[#F9F8F3] pt-10 pb-12 sm:pt-14 sm:pb-16 lg:py-16 xl:py-20 lg:min-h-[560px] xl:min-h-[600px] flex items-center border-b border-taupe-borda/45"
     >
-      {/* Imagem no Desktop em tamanho nativo (sem esticar/ampliar além de 1024x576) */}
+      {/* Imagem no Desktop alinhada ao container e mais próxima do texto */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 right-0 hidden lg:flex items-end justify-end"
+        className="pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-full max-w-7xl hidden lg:flex items-end justify-end overflow-hidden lg:pr-8 xl:pr-12"
       >
-        <img
-          src={HERO_CONTENT.image}
-          alt=""
-          width={1024}
-          height={576}
-          className="h-full max-h-[576px] w-auto max-w-[1024px] object-contain object-right-bottom"
-        />
-        {/* Gradiente sutil apenas na borda esquerda da imagem para preservar leitura */}
-        <div className="absolute inset-y-0 left-0 w-44 bg-gradient-to-r from-[#F9F8F3] to-transparent" />
+        <div className="relative h-full flex items-end justify-end">
+          <img
+            src={HERO_CONTENT.image}
+            alt=""
+            width={1024}
+            height={576}
+            className="h-[550px] xl:h-[650px] w-auto max-w-none object-contain object-right-bottom"
+          />
+          {/* Gradiente sutil na borda esquerda e direita para integração perfeita no #F9F8F3 */}
+          <div className="absolute inset-y-0 left-0 w-48 bg-gradient-to-r from-[#F9F8F3] via-[#F9F8F3]/60 to-transparent" />
+          <div className="absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[#F9F8F3] to-transparent" />
+        </div>
       </div>
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
@@ -63,7 +66,7 @@ export function HeroSection() {
             </div>
           </Reveal>
 
-          {/* Imagem no Mobile / Tablet na proporção original 16:9 */}
+          {/* Imagem no Mobile / Tablet destacando o enquadramento sem excesso de borda vazia */}
           <Reveal delay={0.24} className="lg:hidden">
             <div className="overflow-hidden rounded-[1.75rem] border border-taupe-borda/50 bg-[#F9F8F3]">
               <img
@@ -71,7 +74,7 @@ export function HeroSection() {
                 alt={HERO_CONTENT.imageAlt}
                 width={1024}
                 height={576}
-                className="aspect-video w-full object-contain object-right-bottom"
+                className="h-80 sm:h-96 w-full object-cover object-right-bottom"
               />
             </div>
           </Reveal>

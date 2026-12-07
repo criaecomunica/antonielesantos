@@ -49,13 +49,16 @@ export function Header() {
         <a
           href="#inicio"
           aria-label={`${SITE_CONFIG.brand.name} — Início`}
-          className="flex items-center shrink-0"
+          className="flex items-center gap-3 shrink-0 group"
         >
           <img
-            src="/brand/logo-horizontal-taupe.png"
-            alt="Antoniele Santos Beauty Studio"
-            className="h-12 w-auto sm:h-14 object-contain"
+            src="/brand/simbolo-taupe.png"
+            alt=""
+            className="h-8 w-auto sm:h-9 object-contain transition-transform duration-300 group-hover:scale-[1.03]"
           />
+          <span className="font-editorial text-lg sm:text-[1.35rem] tracking-[0.03em] text-cacau leading-none whitespace-nowrap">
+            {SITE_CONFIG.brand.name}
+          </span>
         </a>
 
         {/* Navegação Desktop */}
