@@ -244,10 +244,8 @@ export const COURSE_CONTENT = {
   subtitle:
     "Aprenda técnicas de design de sobrancelhas com um método organizado, conhecimento técnico e prática para desenvolver sua carreira na área da beleza.",
   ctaLabel: "QUERO ME INSCREVER",
-  heroImage: "/images/antoniele-hero.jpg",
-  heroImageAlt: "Antoniele Santos — Instrutora do Curso de Design de Sobrancelhas",
-  materialsImage: "/images/curso/materiais-procedimentos.svg",
-  materialsImageAlt: "Materiais e procedimentos do Curso Antoniele Santos",
+  heroImage: "/images/antoniele-curso.png",
+  heroImageAlt: "Antoniele Santos — Curso de Design de Sobrancelhas",
   presentation:
     "Uma formação estruturada do zero ao acabamento final, pensada para ensinar não apenas o passo a passo técnico, mas a segurança necessária para atender com excelência.",
   differentials: [

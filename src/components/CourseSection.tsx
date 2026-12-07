@@ -18,11 +18,11 @@ export function CourseSection() {
   return (
     <section id="curso" className="relative">
       {/* 1. Abertura do Curso — Destaque visual próprio na cor principal da logo (#937865) */}
-      <div className="bg-taupe text-branco py-20 sm:py-28 lg:py-32">
+      <div className="bg-taupe text-branco pt-20 sm:pt-28 lg:pt-28 pb-0 overflow-hidden">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12 lg:gap-12">
             {/* Texto e Proposta de Formação */}
-            <div className="lg:col-span-7 space-y-7">
+            <div className="lg:col-span-7 space-y-7 pb-6 lg:pb-28">
               <Reveal>
                 <span className="inline-block rounded-full border border-branco/35 bg-branco/10 px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.2em] text-nude">
                   {COURSE_CONTENT.eyebrow}
@@ -101,31 +101,17 @@ export function CourseSection() {
               </Reveal>
             </div>
 
-            {/* Composição Fotográfica: Antoniele + Materiais/Procedimentos */}
-            <div className="lg:col-span-5">
-              <Reveal delay={0.14}>
-                <div className="grid grid-cols-12 gap-4 items-end">
-                  <div className="col-span-7 rounded-[1.75rem] border border-branco/30 bg-branco/10 p-2.5">
-                    <div className="aspect-[3/4] w-full overflow-hidden rounded-[1.25rem] bg-nude">
-                      <img
-                        src={COURSE_CONTENT.heroImage}
-                        alt={COURSE_CONTENT.heroImageAlt}
-                        loading="lazy"
-                        className="h-full w-full object-cover object-top"
-                      />
-                    </div>
-                  </div>
-                  <div className="col-span-5 rounded-[1.75rem] border border-branco/30 bg-branco/10 p-2.5">
-                    <div className="aspect-[4/5] w-full overflow-hidden rounded-[1.25rem] bg-nude">
-                      <img
-                        src={COURSE_CONTENT.materialsImage}
-                        alt={COURSE_CONTENT.materialsImageAlt}
-                        loading="lazy"
-                        className="h-full w-full object-cover"
-                      />
-                    </div>
-                  </div>
-                </div>
+            {/* Foto PNG sem fundo apoiada diretamente na seção */}
+            <div className="lg:col-span-5 flex justify-center lg:justify-end self-end">
+              <Reveal delay={0.14} className="flex justify-center lg:justify-end">
+                <img
+                  src={COURSE_CONTENT.heroImage}
+                  alt={COURSE_CONTENT.heroImageAlt}
+                  width={420}
+                  height={500}
+                  loading="lazy"
+                  className="w-72 sm:w-80 lg:w-full max-w-[420px] h-auto object-contain object-bottom"
+                />
               </Reveal>
             </div>
           </div>
