@@ -7,24 +7,26 @@ export function HeroSection() {
   return (
     <section
       id="inicio"
-      className="relative overflow-hidden bg-[#F9F8F3] pt-10 pb-14 sm:pt-14 sm:pb-20 lg:py-32 xl:py-36 border-b border-taupe-borda/45"
+      className="relative overflow-hidden bg-[#F9F8F3] pt-10 pb-14 sm:pt-14 sm:pb-20 lg:py-20 xl:py-24 lg:min-h-[540px] flex items-center border-b border-taupe-borda/45"
     >
-      {/* Imagem de fundo em tela cheia no Desktop alinhada à direita */}
+      {/* Imagem no Desktop em tamanho nativo (sem esticar/ampliar além de 1024x576) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 hidden lg:block"
+        className="pointer-events-none absolute inset-y-0 right-0 hidden lg:flex items-end justify-end"
       >
         <img
           src={HERO_CONTENT.image}
           alt=""
-          className="h-full w-full object-cover object-right-bottom"
+          width={1024}
+          height={576}
+          className="h-full max-h-[576px] w-auto max-w-[1024px] object-contain object-right-bottom"
         />
-        {/* Gradiente sutil à esquerda apenas para garantir leitura perfeita */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#F9F8F3] via-[#F9F8F3]/85 via-42% to-transparent" />
+        {/* Gradiente sutil apenas na borda esquerda da imagem para preservar leitura */}
+        <div className="absolute inset-y-0 left-0 w-44 bg-gradient-to-r from-[#F9F8F3] to-transparent" />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-        <div className="lg:max-w-[54%] xl:max-w-[50%] space-y-7">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
+        <div className="lg:max-w-[52%] xl:max-w-[48%] space-y-7">
           <Reveal delay={0.04}>
             <p className="editorial-eyebrow text-taupe">
               {HERO_CONTENT.eyebrow}
@@ -61,13 +63,15 @@ export function HeroSection() {
             </div>
           </Reveal>
 
-          {/* Imagem no Mobile / Tablet sem sobrepor o texto */}
+          {/* Imagem no Mobile / Tablet na proporção original 16:9 */}
           <Reveal delay={0.24} className="lg:hidden">
             <div className="overflow-hidden rounded-[1.75rem] border border-taupe-borda/50 bg-[#F9F8F3]">
               <img
                 src={HERO_CONTENT.image}
                 alt={HERO_CONTENT.imageAlt}
-                className="aspect-[16/10] sm:aspect-[16/9] w-full object-cover object-right-bottom"
+                width={1024}
+                height={576}
+                className="aspect-video w-full object-contain object-right-bottom"
               />
             </div>
           </Reveal>
