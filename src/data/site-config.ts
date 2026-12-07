@@ -63,8 +63,8 @@ export const SITE_CONFIG = {
       "Olá, Antoniele! Gostaria de saber mais e me inscrever no Curso de Design de Sobrancelhas.",
     /** Link externo de inscrição (opcional). Se vazio, direciona para o WhatsApp do curso. */
     courseEnrollmentUrl: "",
-    instagramHandle: "@antonielesantos",
-    instagramUrl: "",
+    instagramHandle: "@neli.naildesigner",
+    instagramUrl: "https://www.instagram.com/neli.naildesigner",
     addressLine: "Localização do Studio",
     cityLine: "Consulte a rota exata pelo Google Maps",
     hours: "Horários de atendimento a informar",
