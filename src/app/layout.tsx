@@ -1,14 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif, Plus_Jakarta_Sans } from "next/font/google";
+import { Marcellus, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { SITE_CONFIG } from "@/data/site-config";
 import { AnalyticsScripts } from "@/components/AnalyticsScripts";
 
-const instrumentSerif = Instrument_Serif({
+const marcellus = Marcellus({
   subsets: ["latin"],
   weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument",
+  style: "normal",
+  variable: "--font-marcellus",
   display: "swap",
 });
 
@@ -77,7 +77,7 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
-      className={`${instrumentSerif.variable} ${jakarta.variable}`}
+      className={`${marcellus.variable} ${jakarta.variable}`}
     >
       <body className="min-h-screen bg-offwhite text-cacau font-sans antialiased">
         <a
