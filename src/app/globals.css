@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+/**
+ * Paleta extraída diretamente da logo oficial Antoniele Santos (AS-1.png e AS-5.png):
+ * - Bege / Nude da logo: #F1E8DF
+ * - Marrom Taupe da logo: #937865
+ * - Branco invertido:     #FFFFFF
+ * - Acentos sutis da logo: #C1AFA1 / #B5A192
+ */
+:root {
+  --nude-logo: #F1E8DF;
+  --offwhite: #FAF7F4;
+  --bege-linho: #EAE0D5;
+  --taupe: #937865;
+  --taupe-borda: #C1AFA1;
+  --taupe-suave: #B5A192;
+  --taupe-escuro: #6D5646;
+  --cacau: #3E2F26;
+  --branco: #FFFFFF;
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --color-nude: var(--nude-logo);
+  --color-offwhite: var(--offwhite);
+  --color-linho: var(--bege-linho);
+  --color-taupe: var(--taupe);
+  --color-taupe-borda: var(--taupe-borda);
+  --color-taupe-suave: var(--taupe-suave);
+  --color-taupe-escuro: var(--taupe-escuro);
+  --color-cacau: var(--cacau);
+  --color-branco: var(--branco);
+
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+html {
+  background-color: var(--offwhite);
+  color: var(--cacau);
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--offwhite);
+  color: var(--cacau);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  overflow-x: clip;
+}
+
+::selection {
+  background-color: var(--taupe);
+  color: var(--branco);
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--taupe);
+  outline-offset: 3px;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.display-hero {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 5.2vw, 4.75rem);
+  line-height: 1.03;
+  letter-spacing: -0.02em;
+}
+
+.display-section {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2rem, 3.8vw, 3.35rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+}
+
+.editorial-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  line-height: 1.4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
