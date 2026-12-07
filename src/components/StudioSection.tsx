@@ -116,9 +116,9 @@ export function StudioSection() {
       className="bg-offwhite py-20 sm:py-28 lg:py-32 border-b border-taupe-borda/45"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14 lg:items-start">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12 lg:items-center">
           {/* COLUNA ESQUERDA — Título + Lista Vertical Minimalista */}
-          <div className="lg:col-span-5 space-y-8">
+          <div className="lg:col-span-6 space-y-8">
             <Reveal>
               <p className="editorial-eyebrow text-taupe">
                 {STUDIO_CONTENT.eyebrow}
@@ -189,15 +189,15 @@ export function StudioSection() {
             </Reveal>
           </div>
 
-          {/* COLUNA DIREITA — Carrossel Grande de Fotografias */}
-          <div className="lg:col-span-7">
-            <Reveal delay={0.12}>
-              <div className="rounded-[2rem] border border-taupe-borda/60 bg-nude/45 p-3.5 sm:p-5 shadow-[0_20px_50px_-30px_rgba(62,47,38,0.16)]">
-                {/* Área de fotografia com proporção consistente e swipe no mobile */}
+          {/* COLUNA DIREITA — Carrossel Compacto de Fotografias */}
+          <div className="lg:col-span-6 flex justify-center lg:justify-end">
+            <Reveal delay={0.12} className="w-full max-w-[480px]">
+              <div className="rounded-[2rem] border border-taupe-borda/60 bg-nude/45 p-3 sm:p-4 shadow-[0_20px_50px_-30px_rgba(62,47,38,0.16)]">
+                {/* Área de fotografia compacta com proporção equilibrada e swipe no mobile */}
                 <div
                   onTouchStart={handleTouchStart}
                   onTouchEnd={handleTouchEnd}
-                  className="relative aspect-[4/5] sm:aspect-[5/5.5] lg:aspect-[4/4.6] w-full overflow-hidden rounded-[1.5rem] bg-nude select-none touch-pan-y"
+                  className="relative h-[280px] sm:h-[330px] lg:h-[360px] w-full overflow-hidden rounded-[1.5rem] bg-nude select-none touch-pan-y"
                 >
                   <AnimatePresence initial={false} mode="wait">
                     <motion.div
@@ -292,7 +292,7 @@ export function StudioSection() {
                       <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-taupe">
                         PROCEDIMENTO {activeService.number}
                       </p>
-                      <h3 className="font-editorial text-2xl sm:text-3xl text-cacau">
+                      <h3 className="font-editorial text-xl sm:text-2xl text-cacau">
                         {activeService.title}
                       </h3>
                       <p className="text-sm leading-relaxed text-taupe-escuro">
