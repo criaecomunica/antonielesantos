@@ -112,8 +112,8 @@ export const HERO_CONTENT = {
     "Realçando a beleza através de técnicas especializadas e compartilhando conhecimento para formar novas profissionais da área da beleza.",
   primaryCta: "CONHEÇA O STUDIO",
   secondaryCta: "CONHEÇA O CURSO",
-  image: "/images/antoniele-hero.jpg",
-  imageAlt: "Antoniele Santos em seu studio de beleza",
+  image: "/images/hero-antoniele-banner.jpg",
+  imageAlt: "Antoniele Santos — Studio de Beleza & Formação Profissional",
 };
 
 export const ABOUT_CONTENT = {
