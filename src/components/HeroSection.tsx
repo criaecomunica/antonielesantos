@@ -7,7 +7,7 @@ export function HeroSection() {
   return (
     <section
       id="inicio"
-      className="relative overflow-hidden bg-[#F9F8F3] pt-10 pb-14 sm:pt-14 sm:pb-20 lg:py-24 border-b border-taupe-borda/45"
+      className="relative overflow-hidden bg-[#F9F8F3] pt-10 pb-14 sm:pt-14 sm:pb-20 lg:py-32 xl:py-36 border-b border-taupe-borda/45"
     >
       {/* Imagem de fundo em tela cheia no Desktop alinhada à direita */}
       <div
@@ -32,15 +32,10 @@ export function HeroSection() {
           </Reveal>
 
           <Reveal delay={0.1}>
-            <div className="space-y-4">
-              <p className="font-editorial text-lg sm:text-xl tracking-[0.14em] uppercase text-taupe-escuro">
-                {HERO_CONTENT.brandTitle}
-              </p>
-              <h1 className="display-hero text-cacau">
-                Beleza, <span className="italic text-taupe">técnica</span> e
-                profissionalismo em cada detalhe.
-              </h1>
-            </div>
+            <h1 className="display-hero text-cacau">
+              Beleza, <span className="italic text-taupe">técnica</span> e
+              profissionalismo em cada detalhe.
+            </h1>
           </Reveal>
 
           <Reveal delay={0.16}>
@@ -74,35 +69,6 @@ export function HeroSection() {
                 alt={HERO_CONTENT.imageAlt}
                 className="aspect-[16/10] sm:aspect-[16/9] w-full object-cover object-right-bottom"
               />
-            </div>
-          </Reveal>
-
-          {/* Dois pilares de atuação com clareza imediata */}
-          <Reveal delay={0.28}>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-8 mt-4 border-t border-taupe-borda/55">
-              <a href="#studio" className="group block">
-                <span className="editorial-eyebrow text-taupe">01 · Studio</span>
-                <p className="mt-1.5 font-editorial text-xl text-cacau group-hover:text-taupe transition-colors">
-                  Atendimento Especializado
-                </p>
-                <p className="mt-1 text-sm text-taupe-escuro">
-                  Sobrancelhas, cílios e depilação facial com cuidado
-                  individualizado.
-                </p>
-              </a>
-
-              <a href="#curso" className="group block">
-                <span className="editorial-eyebrow text-taupe">
-                  02 · Formação
-                </span>
-                <p className="mt-1.5 font-editorial text-xl text-cacau group-hover:text-taupe transition-colors">
-                  Curso Profissional
-                </p>
-                <p className="mt-1 text-sm text-taupe-escuro">
-                  Método estruturado para ensinar técnicas de design de
-                  sobrancelhas.
-                </p>
-              </a>
             </div>
           </Reveal>
         </div>
