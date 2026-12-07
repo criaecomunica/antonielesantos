@@ -1,3 +1,8 @@
+export interface ServiceImage {
+  src: string;
+  alt: string;
+}
+
 export interface ServiceItem {
   id: string;
   number: string;
@@ -5,6 +10,8 @@ export interface ServiceItem {
   description: string;
   image: string;
   imageAlt: string;
+  /** Opcional: adicione várias fotos por procedimento para o carrossel exibir */
+  images?: ServiceImage[];
   whatsappMessage: string;
 }
 
@@ -151,9 +158,15 @@ export const ABOUT_CONTENT = {
   ],
 };
 
-export const STUDIO_CONTENT = {
+export const STUDIO_CONTENT: {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  ctaLabel: string;
+  services: ServiceItem[];
+} = {
   eyebrow: "STUDIO ANTONIELE SANTOS",
-  title: "Sua beleza merece atenção aos detalhes.",
+  title: "Beleza nos detalhes. Confiança em cada escolha.",
   subtitle:
     "Procedimentos realizados com técnica, cuidado e atenção à individualidade de cada cliente.",
   ctaLabel: "AGENDAR HORÁRIO",
@@ -161,35 +174,35 @@ export const STUDIO_CONTENT = {
     {
       id: "design-sobrancelhas",
       number: "01",
-      title: "Design de Sobrancelhas",
+      title: "Design de sobrancelhas",
       description:
         "Valorização do formato natural do rosto através de um design personalizado.",
       image: "/images/servicos/01-design-sobrancelhas.svg",
-      imageAlt: "Design de Sobrancelhas — Studio Antoniele Santos",
+      imageAlt: "Design de sobrancelhas — Studio Antoniele Santos",
       whatsappMessage:
-        "Olá, Antoniele! Gostaria de agendar um horário para Design de Sobrancelhas.",
+        "Olá, Antoniele! Gostaria de agendar um horário para Design de sobrancelhas.",
     },
     {
       id: "design-henna",
       number: "02",
-      title: "Design de Sobrancelhas com Henna",
+      title: "Design de sobrancelhas com henna",
       description:
         "Definição e preenchimento das sobrancelhas com henna.",
       image: "/images/servicos/02-design-henna.svg",
-      imageAlt: "Design de Sobrancelhas com Henna — Studio Antoniele Santos",
+      imageAlt: "Design de sobrancelhas com henna — Studio Antoniele Santos",
       whatsappMessage:
-        "Olá, Antoniele! Gostaria de agendar um horário para Design de Sobrancelhas com Henna.",
+        "Olá, Antoniele! Gostaria de agendar um horário para Design de sobrancelhas com henna.",
     },
     {
       id: "design-tintura",
       number: "03",
-      title: "Design de Sobrancelhas com Tintura",
+      title: "Design de sobrancelhas com tintura",
       description:
         "Realce dos fios com coloração específica para sobrancelhas.",
       image: "/images/servicos/03-design-tintura.svg",
-      imageAlt: "Design de Sobrancelhas com Tintura — Studio Antoniele Santos",
+      imageAlt: "Design de sobrancelhas com tintura — Studio Antoniele Santos",
       whatsappMessage:
-        "Olá, Antoniele! Gostaria de agendar um horário para Design de Sobrancelhas com Tintura.",
+        "Olá, Antoniele! Gostaria de agendar um horário para Design de sobrancelhas com tintura.",
     },
     {
       id: "brow-lamination",
@@ -216,36 +229,36 @@ export const STUDIO_CONTENT = {
     {
       id: "depilacao-buco",
       number: "06",
-      title: "Depilação de Buço com Cera Quente",
+      title: "Depilação de buço com cera quente",
       description: "Remoção dos pelos da região do buço.",
       image: "/images/servicos/06-depilacao-buco.svg",
-      imageAlt: "Depilação de Buço com Cera Quente — Studio Antoniele Santos",
+      imageAlt: "Depilação de buço com cera quente — Studio Antoniele Santos",
       whatsappMessage:
-        "Olá, Antoniele! Gostaria de agendar um horário para Depilação de Buço com Cera Quente.",
+        "Olá, Antoniele! Gostaria de agendar um horário para Depilação de buço com cera quente.",
     },
     {
       id: "depilacao-facial",
       number: "07",
-      title: "Depilação Facial com Cera Quente",
+      title: "Depilação facial com cera quente",
       description:
         "Remoção dos pelos faciais com cuidado e precisão.",
       image: "/images/servicos/07-depilacao-facial.svg",
-      imageAlt: "Depilação Facial com Cera Quente — Studio Antoniele Santos",
+      imageAlt: "Depilação facial com cera quente — Studio Antoniele Santos",
       whatsappMessage:
-        "Olá, Antoniele! Gostaria de agendar um horário para Depilação Facial com Cera Quente.",
+        "Olá, Antoniele! Gostaria de agendar um horário para Depilação facial com cera quente.",
     },
     {
       id: "extensao-cilios",
       number: "08",
-      title: "Extensão de Cílios",
+      title: "Extensão de cílios",
       description:
         "Realce do olhar através da aplicação de extensões de cílios.",
       image: "/images/servicos/08-extensao-cilios.svg",
-      imageAlt: "Extensão de Cílios — Studio Antoniele Santos",
+      imageAlt: "Extensão de cílios — Studio Antoniele Santos",
       whatsappMessage:
-        "Olá, Antoniele! Gostaria de agendar um horário para Extensão de Cílios.",
+        "Olá, Antoniele! Gostaria de agendar um horário para Extensão de cílios.",
     },
-  ] satisfies ServiceItem[],
+  ],
 };
 
 export const GALLERY_CONTENT = {
