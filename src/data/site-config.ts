@@ -112,10 +112,7 @@ export const HERO_CONTENT = {
 export const ABOUT_CONTENT = {
   eyebrow: "SOBRE A PROFISSIONAL",
   title: "Muito além da beleza, uma paixão por transformar.",
-  image: "/images/antoniele-sobre.jpg",
-  imageAlt: "Retrato profissional de Antoniele Santos",
   video: "/videos/antoniele-sobre.mp4",
-  videoLabel: "Apresentação em vídeo",
   /** Texto provisório editável — substitua pela biografia oficial da Antoniele */
   bioParagraphs: [
     "Antoniele Santos atua unindo olhar estético apurado, precisão técnica e atendimento acolhedor para valorizar a beleza natural de cada cliente.",

@@ -1,9 +1,22 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { ABOUT_CONTENT } from "@/data/site-config";
 import { Reveal } from "./MotionPrimitives";
 
 export function AboutSection() {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.muted = true;
+    video.defaultMuted = true;
+    void video.play().catch(() => {
+      // Alguns navegadores bloqueiam autoplay se houver restrição do sistema.
+    });
+  }, []);
+
   return (
     <section
       id="sobre"
@@ -11,48 +24,22 @@ export function AboutSection() {
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
-          {/* Vídeo de Apresentação + Retrato da Profissional */}
+          {/* Vídeo em destaque sem textos ou controles */}
           <div className="lg:col-span-5">
             <Reveal>
-              <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-end">
-                <div className="sm:col-span-7 w-full max-w-[340px] sm:max-w-none mx-auto rounded-[2rem] border border-taupe-borda/60 bg-offwhite p-2.5 sm:p-3 shadow-[0_20px_50px_-30px_rgba(62,47,38,0.16)]">
-                  <div className="aspect-[9/16] w-full overflow-hidden rounded-[1.5rem] bg-linho">
-                    <video
-                      src={`${ABOUT_CONTENT.video}#t=0.1`}
-                      controls
-                      playsInline
-                      preload="metadata"
-                      aria-label={`${ABOUT_CONTENT.videoLabel} — Antoniele Santos`}
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-                  <div className="mt-2.5 flex items-center justify-between border-t border-taupe-borda/45 pt-2.5 px-1.5">
-                    <span className="text-[10px] uppercase tracking-[0.18em] text-taupe-escuro">
-                      {ABOUT_CONTENT.videoLabel}
-                    </span>
-                    <span className="font-editorial italic text-xs text-taupe">
-                      Studio
-                    </span>
-                  </div>
-                </div>
-
-                <div className="sm:col-span-5 w-full max-w-[280px] sm:max-w-none mx-auto rounded-[2rem] border border-taupe-borda/60 bg-offwhite p-2.5 sm:p-3 shadow-[0_20px_50px_-30px_rgba(62,47,38,0.16)]">
-                  <div className="aspect-[3/4] w-full overflow-hidden rounded-[1.4rem] bg-linho">
-                    <img
-                      src={ABOUT_CONTENT.image}
-                      alt={ABOUT_CONTENT.imageAlt}
-                      loading="lazy"
-                      className="h-full w-full object-cover object-top"
-                    />
-                  </div>
-                  <div className="mt-2.5 flex flex-col gap-0.5 border-t border-taupe-borda/45 pt-2.5 px-1.5">
-                    <span className="text-[10px] uppercase tracking-[0.16em] text-taupe-escuro">
-                      Especialista em Unhas
-                    </span>
-                    <span className="font-editorial italic text-xs text-taupe">
-                      Antoniele Santos
-                    </span>
-                  </div>
+              <div className="w-full max-w-[300px] sm:max-w-[330px] lg:max-w-[340px] mx-auto rounded-[2rem] border border-taupe-borda/60 bg-offwhite p-2.5 sm:p-3 shadow-[0_20px_50px_-30px_rgba(62,47,38,0.16)]">
+                <div className="aspect-[9/16] w-full overflow-hidden rounded-[1.5rem] bg-linho">
+                  <video
+                    ref={videoRef}
+                    src={ABOUT_CONTENT.video}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="auto"
+                    aria-label="Vídeo do atendimento no Studio Antoniele Santos"
+                    className="h-full w-full object-cover"
+                  />
                 </div>
               </div>
             </Reveal>
