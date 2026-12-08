@@ -283,8 +283,8 @@ export function ContactFooter() {
 
           <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-nude/85">
             <p>
-              © {new Date().getFullYear()} Antoniele Santos · Studio &amp;
-              Formação Profissional.
+              © 2026 Criado por Cria e Comunica para Antoniele Santos · Studio
+              &amp; Formação Profissional.
             </p>
             <p>Identidade visual oficial preservada.</p>
           </div>
