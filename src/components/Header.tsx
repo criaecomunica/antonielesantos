@@ -45,18 +45,18 @@ export function Header() {
           : "bg-offwhite/80 backdrop-blur-sm border-b border-transparent"
       }`}
     >
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-12">
+      <div className="mx-auto flex h-16 sm:h-20 max-w-7xl items-center justify-between px-4 sm:px-8 lg:px-12">
         <a
           href="#inicio"
           aria-label={`${SITE_CONFIG.brand.name} — Início`}
-          className="flex items-center gap-3 shrink-0 group"
+          className="flex items-center gap-2.5 sm:gap-3 shrink-0 group"
         >
           <img
             src="/brand/simbolo-taupe.png"
             alt=""
-            className="h-8 w-auto sm:h-9 object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+            className="h-7 w-auto sm:h-9 object-contain transition-transform duration-300 group-hover:scale-[1.03]"
           />
-          <span className="font-editorial text-lg sm:text-[1.35rem] tracking-[0.03em] text-cacau leading-none whitespace-nowrap">
+          <span className="font-editorial text-base sm:text-[1.35rem] tracking-[0.03em] text-cacau leading-none whitespace-nowrap">
             {SITE_CONFIG.brand.name}
           </span>
         </a>
@@ -108,7 +108,7 @@ export function Header() {
       {mobileOpen ? (
         <div
           id="menu-mobile"
-          className="fixed inset-x-0 top-20 bottom-0 z-50 flex flex-col justify-between bg-offwhite px-6 py-8 border-t border-taupe-borda/50 lg:hidden overflow-y-auto"
+          className="fixed inset-x-0 top-16 sm:top-20 bottom-0 z-50 flex flex-col justify-between bg-offwhite px-5 py-6 pb-10 sm:px-6 sm:py-8 border-t border-taupe-borda/50 lg:hidden overflow-y-auto"
         >
           <nav aria-label="Menu mobile" className="flex flex-col divide-y divide-taupe-borda/40">
             {NAV_ITEMS.map((item, idx) => (

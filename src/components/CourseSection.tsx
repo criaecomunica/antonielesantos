@@ -18,11 +18,11 @@ export function CourseSection() {
   return (
     <section id="curso" className="relative">
       {/* 1. Abertura do Curso — Destaque visual próprio na cor principal da logo (#937865) */}
-      <div className="bg-taupe text-branco pt-14 sm:pt-18 lg:pt-20 pb-0 overflow-hidden">
+      <div className="bg-taupe text-branco pt-12 sm:pt-18 lg:pt-20 pb-0 overflow-hidden">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12 lg:gap-10 xl:gap-14">
+          <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-10 xl:gap-14">
             {/* Texto e Proposta de Formação */}
-            <div className="relative z-10 lg:col-span-6 space-y-6 pb-4 lg:pb-16">
+            <div className="relative z-10 lg:col-span-6 space-y-5 sm:space-y-6 pb-2 sm:pb-4 lg:pb-16">
               <Reveal>
                 <span className="inline-block rounded-full border border-branco/35 bg-branco/10 px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.2em] text-nude">
                   {COURSE_CONTENT.eyebrow}
@@ -92,7 +92,7 @@ export function CourseSection() {
                         origin: "course_hero",
                       })
                     }
-                    className="inline-flex items-center justify-center gap-3 rounded-full bg-nude px-8 py-4 text-xs font-medium uppercase tracking-[0.2em] text-cacau transition-all duration-300 hover:-translate-y-0.5 hover:bg-branco"
+                    className="inline-flex w-full sm:w-auto items-center justify-center gap-3 rounded-full bg-nude px-7 py-3.5 sm:px-8 sm:py-4 text-[11px] sm:text-xs font-medium uppercase tracking-[0.2em] text-cacau transition-all duration-300 hover:-translate-y-0.5 hover:bg-branco"
                   >
                     <span>{COURSE_CONTENT.ctaLabel}</span>
                     <ArrowUpRight className="h-4 w-4" />
@@ -110,7 +110,7 @@ export function CourseSection() {
                   width={401}
                   height={481}
                   loading="lazy"
-                  className="h-[460px] sm:h-[520px] lg:h-[530px] xl:h-[660px] w-auto max-w-full object-contain object-bottom"
+                  className="h-[340px] sm:h-[480px] lg:h-[530px] xl:h-[660px] w-auto max-w-full object-contain object-bottom"
                 />
               </Reveal>
             </div>
@@ -119,26 +119,26 @@ export function CourseSection() {
       </div>
 
       {/* 2. Conteúdo Programático — Acordeão Interativo dos 6 Módulos */}
-      <div className="bg-nude py-20 sm:py-28 border-b border-taupe-borda/55">
+      <div className="bg-nude py-14 sm:py-24 lg:py-28 border-b border-taupe-borda/55">
         <div className="mx-auto max-w-5xl px-5 sm:px-8 lg:px-12">
           <Reveal className="text-center max-w-2xl mx-auto">
             <p className="editorial-eyebrow text-taupe">ESTRUTURA DO CURSO</p>
             <h3 className="display-section mt-3 text-cacau">
               {COURSE_CONTENT.modulesSectionTitle}
             </h3>
-            <p className="mt-3 text-base text-taupe-escuro">
+            <p className="mt-3 text-sm sm:text-base text-taupe-escuro">
               Uma jornada organizada passo a passo, da preparação ao acabamento
               final.
             </p>
           </Reveal>
 
-          <div className="mt-12 space-y-3">
+          <div className="mt-8 sm:mt-12 space-y-2.5 sm:space-y-3">
             {COURSE_CONTENT.modules.map((mod) => {
               const isOpen = openModuleId === mod.id;
               return (
                 <div
                   key={mod.id}
-                  className={`rounded-3xl border transition-colors duration-300 ${
+                  className={`rounded-2xl sm:rounded-3xl border transition-colors duration-300 ${
                     isOpen
                       ? "border-taupe/70 bg-offwhite"
                       : "border-taupe-borda/60 bg-offwhite/80 hover:border-taupe-borda"
@@ -149,13 +149,13 @@ export function CourseSection() {
                     onClick={() => toggleModule(mod.id)}
                     aria-expanded={isOpen}
                     aria-controls={`panel-${mod.id}`}
-                    className="flex w-full items-center justify-between gap-4 px-5 py-5 sm:px-8 sm:py-6 text-left"
+                    className="flex w-full items-center justify-between gap-4 px-4 py-4 sm:px-8 sm:py-6 text-left"
                   >
                     <div className="flex flex-col sm:flex-row sm:items-baseline sm:gap-5">
-                      <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-taupe shrink-0">
+                      <span className="text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.2em] text-taupe shrink-0">
                         {mod.label}
                       </span>
-                      <span className="font-editorial text-xl sm:text-2xl text-cacau">
+                      <span className="font-editorial text-lg sm:text-2xl text-cacau">
                         {mod.title}
                       </span>
                     </div>
@@ -185,8 +185,8 @@ export function CourseSection() {
       </div>
 
       {/* 3. Seção de Conversão do Curso */}
-      <div className="bg-nude/65 py-20 sm:py-24 border-b border-taupe-borda/55">
-        <div className="mx-auto max-w-4xl px-5 sm:px-8 text-center space-y-6">
+      <div className="bg-nude/65 py-14 sm:py-24 border-b border-taupe-borda/55">
+        <div className="mx-auto max-w-4xl px-5 sm:px-8 text-center space-y-5 sm:space-y-6">
           <Reveal>
             <p className="editorial-eyebrow text-taupe">
               INSCRIÇÕES &amp; INFORMAÇÕES
@@ -194,10 +194,10 @@ export function CourseSection() {
             <h3 className="display-section mt-3 text-cacau">
               {COURSE_CONTENT.conversionBanner.title}
             </h3>
-            <p className="mx-auto mt-4 max-w-2xl text-base sm:text-lg leading-relaxed text-taupe-escuro">
+            <p className="mx-auto mt-4 max-w-2xl text-sm sm:text-lg leading-relaxed text-taupe-escuro">
               {COURSE_CONTENT.conversionBanner.text}
             </p>
-            <div className="pt-8">
+            <div className="pt-5 sm:pt-8">
               <a
                 href={buildCourseEnrollmentUrl()}
                 target="_blank"
@@ -207,7 +207,7 @@ export function CourseSection() {
                     origin: "course_conversion_banner",
                   })
                 }
-                className="inline-flex items-center justify-center gap-3 rounded-full bg-taupe px-10 py-4 text-xs font-medium uppercase tracking-[0.2em] text-branco transition-all duration-300 hover:-translate-y-0.5 hover:bg-taupe-escuro"
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-3 rounded-full bg-taupe px-8 sm:px-10 py-3.5 sm:py-4 text-[11px] sm:text-xs font-medium uppercase tracking-[0.2em] text-branco transition-all duration-300 hover:-translate-y-0.5 hover:bg-taupe-escuro"
               >
                 <span>{COURSE_CONTENT.conversionBanner.ctaLabel}</span>
                 <ArrowUpRight className="h-4 w-4" />

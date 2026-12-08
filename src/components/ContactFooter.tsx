@@ -18,12 +18,12 @@ export function ContactFooter() {
       {/* Seção Final de Contato e Localização */}
       <section
         id="contato"
-        className="bg-offwhite py-20 sm:py-28 lg:py-32 border-b border-taupe-borda/45"
+        className="bg-offwhite py-14 sm:py-24 lg:py-32 border-b border-taupe-borda/45"
       >
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16 items-start">
+          <div className="grid grid-cols-1 gap-9 sm:gap-12 lg:grid-cols-12 lg:gap-16 items-start">
             {/* Informações e 2 CTAs distintos */}
-            <div className="lg:col-span-6 space-y-8">
+            <div className="lg:col-span-6 space-y-6 sm:space-y-8">
               <Reveal>
                 <p className="editorial-eyebrow text-taupe">
                   {CONTACT_CONTENT.eyebrow}
@@ -167,17 +167,17 @@ export function ContactFooter() {
             {/* Espaço preparado para o Mapa do Google Maps */}
             <div className="lg:col-span-6">
               <Reveal delay={0.12}>
-                <div className="rounded-[2rem] border border-taupe-borda/60 bg-nude/45 p-3 sm:p-4 shadow-[0_20px_50px_-30px_rgba(62,47,38,0.16)]">
+                <div className="rounded-[1.75rem] sm:rounded-[2rem] border border-taupe-borda/60 bg-nude/45 p-2.5 sm:p-4 shadow-[0_20px_50px_-30px_rgba(62,47,38,0.16)]">
                   {contact.googleMapsEmbedUrl ? (
                     <iframe
                       src={contact.googleMapsEmbedUrl}
                       title="Localização do Studio Antoniele Santos"
                       loading="lazy"
                       referrerPolicy="no-referrer-when-downgrade"
-                      className="h-80 sm:h-96 w-full rounded-[1.5rem] border-0"
+                      className="h-64 sm:h-96 w-full rounded-[1.35rem] sm:rounded-[1.5rem] border-0"
                     />
                   ) : (
-                    <div className="flex h-80 sm:h-96 flex-col items-center justify-center rounded-[1.5rem] bg-nude px-6 text-center border border-taupe-borda/40">
+                    <div className="flex h-64 sm:h-96 flex-col items-center justify-center rounded-[1.35rem] sm:rounded-[1.5rem] bg-nude px-6 text-center border border-taupe-borda/40">
                       <MapPin className="h-7 w-7 text-taupe" />
                       <p className="mt-4 font-editorial text-2xl text-cacau">
                         Mapa do Google Maps
@@ -197,14 +197,14 @@ export function ContactFooter() {
       </section>
 
       {/* Footer Institucional */}
-      <footer className="bg-taupe text-branco py-14 sm:py-16">
+      <footer className="bg-taupe text-branco py-10 sm:py-16">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-center pb-10 border-b border-branco/25">
+          <div className="grid grid-cols-1 gap-8 sm:gap-10 md:grid-cols-12 md:items-center pb-8 sm:pb-10 border-b border-branco/25">
             <div className="md:col-span-5">
               <img
                 src="/brand/logo-horizontal-branca.png"
                 alt="Antoniele Santos Beauty Studio"
-                className="h-14 sm:h-16 lg:h-[4.5rem] w-auto object-contain"
+                className="h-12 sm:h-16 lg:h-[4.5rem] w-auto object-contain"
               />
             </div>
 

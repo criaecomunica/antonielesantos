@@ -101,7 +101,7 @@ export function EntryPortal() {
               ? { opacity: 0 }
               : { opacity: 0, y: -14, transition: { duration: 0.55, ease: PORTAL_EASE } }
           }
-          className="fixed inset-0 z-50 flex min-h-dvh w-full flex-col justify-between overflow-y-auto bg-gradient-to-b from-offwhite via-nude/90 to-nude px-5 py-8 sm:px-10 sm:py-12"
+          className="fixed inset-0 z-50 flex min-h-dvh w-full flex-col justify-between overflow-y-auto bg-gradient-to-b from-offwhite via-nude/90 to-nude px-4 py-5 sm:px-10 sm:py-12"
         >
           {/* Presença fotográfica sutil e discreta ao fundo no desktop mantendo espaço negativo */}
           <div
@@ -128,18 +128,18 @@ export function EntryPortal() {
           </motion.div>
 
           {/* Conteúdo Central Editorial */}
-          <div className="relative z-10 mx-auto my-auto flex w-full max-w-3xl flex-col items-center py-8 sm:py-10 text-center">
+          <div className="relative z-10 mx-auto my-auto flex w-full max-w-3xl flex-col items-center py-4 sm:py-10 text-center">
             {/* 1. Logo oficial com animação suave de entrada */}
             <motion.div
               initial={prefersReduced ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.75, delay: 0.05, ease: PORTAL_EASE }}
-              className="mb-6 sm:mb-8"
+              className="mb-4 sm:mb-8"
             >
               <img
                 src="/brand/logo-empilhada-taupe.png"
                 alt="Antoniele Santos Beauty Studio"
-                className="mx-auto h-28 w-auto sm:h-36 object-contain"
+                className="mx-auto h-20 w-auto sm:h-36 object-contain"
               />
             </motion.div>
 
@@ -148,19 +148,19 @@ export function EntryPortal() {
               initial={prefersReduced ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.22, ease: PORTAL_EASE }}
-              className="space-y-3 sm:space-y-4 max-w-xl"
+              className="space-y-2 sm:space-y-4 max-w-xl"
             >
-              <h1 className="font-editorial text-2xl sm:text-3xl tracking-[0.14em] text-cacau">
+              <h1 className="font-editorial text-xl sm:text-3xl tracking-[0.14em] text-cacau">
                 ANTONIELE SANTOS
               </h1>
 
-              <p className="text-[11px] sm:text-xs font-medium uppercase tracking-[0.28em] text-taupe">
+              <p className="text-[10px] sm:text-xs font-medium uppercase tracking-[0.18em] sm:tracking-[0.28em] text-taupe">
                 BELEZA &bull; TÉCNICA &bull; CONHECIMENTO
               </p>
 
-              <div className="mx-auto h-px w-14 bg-taupe-borda/80 my-3" />
+              <div className="mx-auto h-px w-12 sm:w-14 bg-taupe-borda/80 my-2 sm:my-3" />
 
-              <p className="text-sm sm:text-base leading-relaxed text-taupe-escuro">
+              <p className="text-xs sm:text-base leading-relaxed text-taupe-escuro px-2 sm:px-0">
                 &ldquo;Um espaço para cuidar da sua beleza e transformar seu
                 conhecimento em novas possibilidades.&rdquo;
               </p>
@@ -169,7 +169,7 @@ export function EntryPortal() {
             {/* 3. Três opções minimalistas em sequência */}
             <nav
               aria-label="Escolha como deseja começar"
-              className="mt-9 sm:mt-11 w-full max-w-2xl divide-y divide-taupe-borda/55 border-y border-taupe-borda/55 text-left"
+              className="mt-5 sm:mt-11 w-full max-w-2xl divide-y divide-taupe-borda/55 border-y border-taupe-borda/55 text-left"
             >
               {ENTRY_OPTIONS.map((option, idx) => (
                 <motion.button
@@ -183,7 +183,7 @@ export function EntryPortal() {
                     delay: 0.4 + idx * 0.12,
                     ease: PORTAL_EASE,
                   }}
-                  className="group flex w-full items-center justify-between gap-4 px-3 py-4 sm:px-5 sm:py-5 transition-all duration-300 hover:bg-offwhite/70 focus-visible:bg-offwhite/80"
+                  className="group flex w-full items-center justify-between gap-3 sm:gap-4 px-2 py-3 sm:px-5 sm:py-5 transition-all duration-300 hover:bg-offwhite/70 focus-visible:bg-offwhite/80"
                 >
                   <div className="flex items-start sm:items-baseline gap-3.5 sm:gap-5">
                     <span className="font-editorial text-base sm:text-lg text-taupe transition-colors duration-300 group-hover:text-taupe-escuro shrink-0">

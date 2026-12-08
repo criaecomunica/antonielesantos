@@ -7,7 +7,7 @@ export function HeroSection() {
   return (
     <section
       id="inicio"
-      className="relative overflow-hidden bg-[#F9F8F3] pt-10 pb-12 sm:pt-14 sm:pb-16 lg:py-16 xl:py-20 lg:min-h-[560px] xl:min-h-[600px] flex items-center border-b border-taupe-borda/45"
+      className="relative overflow-hidden bg-[#F9F8F3] pt-7 pb-10 sm:pt-14 sm:pb-16 lg:py-16 xl:py-20 lg:min-h-[560px] xl:min-h-[600px] flex items-center border-b border-taupe-borda/45"
     >
       {/* Imagem no Desktop alinhada ao container e mais próxima do texto */}
       <div
@@ -29,7 +29,7 @@ export function HeroSection() {
       </div>
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
-        <div className="lg:max-w-[52%] xl:max-w-[48%] space-y-7">
+        <div className="lg:max-w-[52%] xl:max-w-[48%] space-y-5 sm:space-y-7">
           <Reveal delay={0.04}>
             <p className="editorial-eyebrow text-taupe">
               {HERO_CONTENT.eyebrow}
@@ -50,16 +50,16 @@ export function HeroSection() {
           </Reveal>
 
           <Reveal delay={0.22}>
-            <div className="flex flex-col sm:flex-row gap-4 pt-2">
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-1 sm:pt-2">
               <a
                 href="#studio"
-                className="inline-flex items-center justify-center rounded-full bg-taupe px-8 py-4 text-xs font-medium uppercase tracking-[0.2em] text-branco transition-all duration-300 hover:-translate-y-0.5 hover:bg-taupe-escuro"
+                className="inline-flex items-center justify-center rounded-full bg-taupe px-7 py-3.5 sm:px-8 sm:py-4 text-[11px] sm:text-xs font-medium uppercase tracking-[0.2em] text-branco transition-all duration-300 hover:-translate-y-0.5 hover:bg-taupe-escuro"
               >
                 {HERO_CONTENT.primaryCta}
               </a>
               <a
                 href="#curso"
-                className="inline-flex items-center justify-center rounded-full border border-taupe-borda bg-nude/50 px-8 py-4 text-xs font-medium uppercase tracking-[0.2em] text-cacau transition-all duration-300 hover:-translate-y-0.5 hover:border-taupe hover:bg-nude"
+                className="inline-flex items-center justify-center rounded-full border border-taupe-borda bg-nude/50 px-7 py-3.5 sm:px-8 sm:py-4 text-[11px] sm:text-xs font-medium uppercase tracking-[0.2em] text-cacau transition-all duration-300 hover:-translate-y-0.5 hover:border-taupe hover:bg-nude"
               >
                 {HERO_CONTENT.secondaryCta}
               </a>
@@ -68,13 +68,13 @@ export function HeroSection() {
 
           {/* Imagem no Mobile / Tablet destacando o enquadramento sem excesso de borda vazia */}
           <Reveal delay={0.24} className="lg:hidden">
-            <div className="overflow-hidden rounded-[1.75rem] border border-taupe-borda/50 bg-[#F9F8F3]">
+            <div className="overflow-hidden rounded-[1.5rem] sm:rounded-[1.75rem] border border-taupe-borda/50 bg-[#F9F8F3]">
               <img
                 src={HERO_CONTENT.image}
                 alt={HERO_CONTENT.imageAlt}
                 width={1024}
                 height={576}
-                className="h-80 sm:h-96 w-full object-cover object-right-bottom"
+                className="h-72 sm:h-96 w-full object-cover object-right-bottom"
               />
             </div>
           </Reveal>

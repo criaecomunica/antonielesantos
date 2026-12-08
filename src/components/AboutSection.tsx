@@ -20,14 +20,14 @@ export function AboutSection() {
   return (
     <section
       id="sobre"
-      className="bg-nude/55 py-20 sm:py-28 lg:py-32 border-b border-taupe-borda/45"
+      className="bg-nude/55 py-14 sm:py-24 lg:py-32 border-b border-taupe-borda/45"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
-          {/* Vídeo em destaque sem textos ou controles */}
-          <div className="lg:col-span-5">
+        <div className="grid grid-cols-1 items-center gap-8 sm:gap-12 lg:grid-cols-12 lg:gap-14">
+          {/* Vídeo em destaque sem textos ou controles (exibido após a introdução no mobile) */}
+          <div className="order-2 lg:order-1 lg:col-span-5">
             <Reveal>
-              <div className="w-full max-w-[300px] sm:max-w-[330px] lg:max-w-[340px] mx-auto rounded-[2rem] border border-taupe-borda/60 bg-offwhite p-2.5 sm:p-3 shadow-[0_20px_50px_-30px_rgba(62,47,38,0.16)]">
+              <div className="w-full max-w-[260px] sm:max-w-[320px] lg:max-w-[340px] mx-auto rounded-[2rem] border border-taupe-borda/60 bg-offwhite p-2 sm:p-3 shadow-[0_20px_50px_-30px_rgba(62,47,38,0.16)]">
                 <div className="aspect-[9/16] w-full overflow-hidden rounded-[1.5rem] bg-linho">
                   <video
                     ref={videoRef}
@@ -45,8 +45,8 @@ export function AboutSection() {
             </Reveal>
           </div>
 
-          {/* Biografia, Especializações e Diferenciais */}
-          <div className="lg:col-span-7 space-y-8">
+          {/* Biografia e Diferenciais */}
+          <div className="order-1 lg:order-2 lg:col-span-7 space-y-6 sm:space-y-8">
             <Reveal delay={0.05}>
               <p className="editorial-eyebrow text-taupe">
                 {ABOUT_CONTENT.eyebrow}
@@ -72,11 +72,11 @@ export function AboutSection() {
                 <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-taupe">
                   Diferenciais Profissionais
                 </p>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-5">
                   {ABOUT_CONTENT.differentials.map((item, idx) => (
                     <div
                       key={item.title}
-                      className="rounded-3xl border border-taupe-borda/55 bg-offwhite p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-taupe"
+                      className="rounded-2xl sm:rounded-3xl border border-taupe-borda/55 bg-offwhite p-4 sm:p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-taupe"
                     >
                       <span className="font-editorial italic text-xl text-taupe">
                         0{idx + 1}

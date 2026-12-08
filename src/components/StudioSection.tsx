@@ -113,12 +113,12 @@ export function StudioSection() {
   return (
     <section
       id="studio"
-      className="bg-offwhite py-20 sm:py-28 lg:py-32 border-b border-taupe-borda/45"
+      className="bg-offwhite py-14 sm:py-24 lg:py-32 border-b border-taupe-borda/45"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12 lg:items-center">
-          {/* COLUNA ESQUERDA — Título + Lista Vertical Minimalista */}
-          <div className="lg:col-span-6 space-y-8">
+        <div className="grid grid-cols-1 gap-7 sm:gap-10 lg:grid-cols-12 lg:gap-12 lg:items-center">
+          {/* COLUNA ESQUERDA — Título + Seletor (chips no mobile, lista no desktop) */}
+          <div className="lg:col-span-6 space-y-5 sm:space-y-8">
             <Reveal>
               <p className="editorial-eyebrow text-taupe">
                 {STUDIO_CONTENT.eyebrow}
@@ -128,12 +128,46 @@ export function StudioSection() {
                 <br />
                 Confiança em cada escolha.
               </h2>
-              <p className="mt-4 text-sm sm:text-base leading-relaxed text-taupe-escuro">
+              <p className="mt-3 sm:mt-4 text-sm sm:text-base leading-relaxed text-taupe-escuro">
                 {STUDIO_CONTENT.subtitle}
               </p>
             </Reveal>
 
-            <Reveal delay={0.08}>
+            {/* Seletor horizontal compacto no mobile — mantém a foto visível logo abaixo */}
+            <div
+              role="listbox"
+              aria-label="Serviços do Studio Antoniele Santos"
+              className="lg:hidden -mx-5 px-5 flex items-center gap-2 overflow-x-auto no-scrollbar snap-x pb-1"
+            >
+              {STUDIO_CONTENT.services.map((service, idx) => {
+                const isSelected = idx === activeServiceIndex;
+                return (
+                  <button
+                    key={service.id}
+                    type="button"
+                    role="option"
+                    aria-selected={isSelected}
+                    onClick={() => handleSelectService(idx)}
+                    className={`snap-start inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-xs transition-all duration-200 ${
+                      isSelected
+                        ? "bg-taupe text-branco font-medium shadow-xs"
+                        : "border border-taupe-borda/70 bg-nude/55 text-cacau/85 hover:bg-nude"
+                    }`}
+                  >
+                    <span
+                      className={`font-editorial italic text-sm ${
+                        isSelected ? "text-nude" : "text-taupe"
+                      }`}
+                    >
+                      {service.number}
+                    </span>
+                    <span className="whitespace-nowrap">{service.title}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <Reveal delay={0.08} className="hidden lg:block">
               <div
                 role="listbox"
                 aria-label="Serviços do Studio Antoniele Santos"
@@ -192,12 +226,12 @@ export function StudioSection() {
           {/* COLUNA DIREITA — Carrossel Compacto de Fotografias */}
           <div className="lg:col-span-6 flex justify-center lg:justify-end">
             <Reveal delay={0.12} className="w-full max-w-[480px]">
-              <div className="rounded-[2rem] border border-taupe-borda/60 bg-nude/45 p-3 sm:p-4 shadow-[0_20px_50px_-30px_rgba(62,47,38,0.16)]">
+              <div className="rounded-[1.75rem] sm:rounded-[2rem] border border-taupe-borda/60 bg-nude/45 p-3 sm:p-4 shadow-[0_20px_50px_-30px_rgba(62,47,38,0.16)]">
                 {/* Área de fotografia compacta com proporção equilibrada e swipe no mobile */}
                 <div
                   onTouchStart={handleTouchStart}
                   onTouchEnd={handleTouchEnd}
-                  className="relative h-[280px] sm:h-[330px] lg:h-[360px] w-full overflow-hidden rounded-[1.5rem] bg-nude select-none touch-pan-y"
+                  className="relative h-[260px] sm:h-[330px] lg:h-[360px] w-full overflow-hidden rounded-[1.35rem] sm:rounded-[1.5rem] bg-nude select-none touch-pan-y"
                 >
                   <AnimatePresence initial={false} mode="wait">
                     <motion.div
@@ -309,7 +343,7 @@ export function StudioSection() {
                           service: activeService.title,
                         })
                       }
-                      className="inline-flex shrink-0 items-center justify-center gap-2.5 rounded-full bg-taupe px-7 py-3.5 text-[11px] font-medium uppercase tracking-[0.18em] text-branco transition-all duration-300 hover:-translate-y-0.5 hover:bg-taupe-escuro"
+                      className="inline-flex w-full sm:w-auto shrink-0 items-center justify-center gap-2.5 rounded-full bg-taupe px-7 py-3.5 text-[11px] font-medium uppercase tracking-[0.18em] text-branco transition-all duration-300 hover:-translate-y-0.5 hover:bg-taupe-escuro"
                     >
                       <span>{STUDIO_CONTENT.ctaLabel}</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
