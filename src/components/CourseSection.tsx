@@ -18,11 +18,11 @@ export function CourseSection() {
   return (
     <section id="curso" className="relative">
       {/* 1. Abertura do Curso — Destaque visual próprio na cor principal da logo (#937865) */}
-      <div className="bg-taupe text-branco pt-20 sm:pt-28 lg:pt-28 pb-0 overflow-hidden">
+      <div className="bg-taupe text-branco pt-16 sm:pt-20 lg:pt-24 pb-0 overflow-hidden">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-10">
             {/* Texto e Proposta de Formação */}
-            <div className="lg:col-span-7 space-y-7 pb-6 lg:pb-28">
+            <div className="lg:col-span-7 space-y-6 pb-4 lg:pb-20">
               <Reveal>
                 <span className="inline-block rounded-full border border-branco/35 bg-branco/10 px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.2em] text-nude">
                   {COURSE_CONTENT.eyebrow}
@@ -101,16 +101,16 @@ export function CourseSection() {
               </Reveal>
             </div>
 
-            {/* Foto PNG sem fundo apoiada diretamente na seção */}
+            {/* Foto PNG sem fundo proporcional à altura da seção */}
             <div className="lg:col-span-5 flex justify-center lg:justify-end self-end">
-              <Reveal delay={0.14} className="flex justify-center lg:justify-end">
+              <Reveal delay={0.14} className="flex justify-center lg:justify-end w-full">
                 <img
                   src={COURSE_CONTENT.heroImage}
                   alt={COURSE_CONTENT.heroImageAlt}
                   width={420}
                   height={500}
                   loading="lazy"
-                  className="w-72 sm:w-80 lg:w-full max-w-[420px] h-auto object-contain object-bottom"
+                  className="h-[420px] sm:h-[480px] lg:h-[540px] xl:h-[640px] w-auto max-w-none object-contain object-bottom"
                 />
               </Reveal>
             </div>
