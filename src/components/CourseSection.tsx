@@ -20,9 +20,9 @@ export function CourseSection() {
       {/* 1. Abertura do Curso — Destaque visual próprio na cor principal da logo (#937865) */}
       <div className="bg-taupe text-branco pt-14 sm:pt-18 lg:pt-20 pb-0 overflow-hidden">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-6">
+          <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12 lg:gap-10 xl:gap-14">
             {/* Texto e Proposta de Formação */}
-            <div className="lg:col-span-7 space-y-6 pb-4 lg:pb-16">
+            <div className="relative z-10 lg:col-span-6 space-y-6 pb-4 lg:pb-16">
               <Reveal>
                 <span className="inline-block rounded-full border border-branco/35 bg-branco/10 px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.2em] text-nude">
                   {COURSE_CONTENT.eyebrow}
@@ -101,8 +101,8 @@ export function CourseSection() {
               </Reveal>
             </div>
 
-            {/* Foto PNG sem fundo em escala proporcional à altura completa da seção */}
-            <div className="lg:col-span-5 flex justify-center lg:justify-end self-end">
+            {/* Foto PNG sem fundo em escala proporcional e com respiro em relação ao texto */}
+            <div className="lg:col-span-6 flex justify-center lg:justify-end self-end">
               <Reveal delay={0.14} className="flex justify-center lg:justify-end w-full">
                 <img
                   src={COURSE_CONTENT.heroImage}
@@ -110,7 +110,7 @@ export function CourseSection() {
                   width={401}
                   height={481}
                   loading="lazy"
-                  className="h-[460px] sm:h-[540px] lg:h-[620px] xl:h-[710px] w-auto max-w-none object-contain object-bottom"
+                  className="h-[460px] sm:h-[520px] lg:h-[530px] xl:h-[660px] w-auto max-w-full object-contain object-bottom"
                 />
               </Reveal>
             </div>
