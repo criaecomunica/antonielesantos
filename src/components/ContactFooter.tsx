@@ -11,7 +11,7 @@ import { trackConversion } from "@/lib/analytics";
 import { Reveal } from "./MotionPrimitives";
 
 export function ContactFooter() {
-  const { contact, brand } = SITE_CONFIG;
+  const { contact } = SITE_CONFIG;
 
   return (
     <>
@@ -200,20 +200,12 @@ export function ContactFooter() {
       <footer className="bg-taupe text-branco py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-center pb-10 border-b border-branco/25">
-            <div className="md:col-span-5 space-y-3">
+            <div className="md:col-span-5">
               <img
                 src="/brand/logo-horizontal-branca.png"
                 alt="Antoniele Santos Beauty Studio"
-                className="h-14 w-auto object-contain"
+                className="h-14 sm:h-16 lg:h-[4.5rem] w-auto object-contain"
               />
-              <div>
-                <p className="text-xs font-medium uppercase tracking-[0.22em] text-branco">
-                  ANTONIELE SANTOS
-                </p>
-                <p className="mt-1 text-sm text-nude">
-                  {brand.tagline}.
-                </p>
-              </div>
             </div>
 
             <nav
