@@ -273,12 +273,11 @@ export function ContactFooter() {
             </div>
           </div>
 
-          <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-nude/85">
+          <div className="pt-6 text-xs text-nude/85">
             <p>
               © 2026 Criado por Cria e Comunica para Antoniele Santos · Studio
               &amp; Formação Profissional.
             </p>
-            <p>Identidade visual oficial preservada.</p>
           </div>
         </div>
       </footer>
