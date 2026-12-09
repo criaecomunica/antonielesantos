@@ -53,7 +53,7 @@ export const SITE_CONFIG = {
     whatsappDefaultMessage:
       "Olá, Antoniele! Gostaria de agendar um horário no Studio.",
     whatsappCourseMessage:
-      "Olá, Antoniele! Gostaria de saber mais e me inscrever no Curso de Design de Sobrancelhas.",
+      "Olá, Antoniele! Gostaria de saber mais e me inscrever no Curso de Nail Designer.",
     /** Link externo de inscrição (opcional). Se vazio, direciona para o WhatsApp do curso. */
     courseEnrollmentUrl: "",
     instagramHandle: "@neli.naildesigner",
@@ -74,9 +74,9 @@ export const SITE_CONFIG = {
   },
 
   seo: {
-    title: "Antoniele Santos · Studio de Beleza & Formação Profissional",
+    title: "Antoniele Santos · Nail Designer, Studio & Formação Profissional",
     description:
-      "Studio especializado em sobrancelhas, cílios e depilação facial, além de formação profissional em design de sobrancelhas por Antoniele Santos.",
+      "Antoniele Santos é Nail Designer e instrutora de cursos Nail. Conheça os cursos de formação em unhas e o studio com atendimentos em unhas, sobrancelhas, cílios e depilação facial.",
   },
 } as const;
 
@@ -98,38 +98,38 @@ export function buildCourseEnrollmentUrl(): string {
 }
 
 export const HERO_CONTENT = {
-  eyebrow: "STUDIO DE BELEZA & FORMAÇÃO PROFISSIONAL",
+  eyebrow: "NAIL DESIGNER · STUDIO & FORMAÇÃO PROFISSIONAL",
   brandTitle: "ANTONIELE SANTOS",
   headline: "Beleza, técnica e profissionalismo em cada detalhe.",
   supportingText:
-    "Realçando a beleza através de técnicas especializadas e compartilhando conhecimento para formar novas profissionais da área da beleza.",
+    "Especialista em unhas e instrutora de cursos Nail, unindo técnica apurada no atendimento e formação para novas profissionais da área.",
   primaryCta: "CONHEÇA O STUDIO",
   secondaryCta: "CONHEÇA O CURSO",
   image: "/images/hero-antoniele-banner.jpg",
-  imageAlt: "Antoniele Santos — Studio de Beleza & Formação Profissional",
+  imageAlt: "Antoniele Santos — Nail Designer e Instrutora",
 };
 
 export const ABOUT_CONTENT = {
   eyebrow: "SOBRE A PROFISSIONAL",
   title: "Muito além da beleza, uma paixão por transformar.",
   video: "/videos/antoniele-sobre.mp4",
-  /** Texto provisório editável — substitua pela biografia oficial da Antoniele */
+  /** Texto editável — biografia profissional da Antoniele Santos */
   bioParagraphs: [
-    "Antoniele Santos atua unindo olhar estético apurado, precisão técnica e atendimento acolhedor para valorizar a beleza natural de cada cliente.",
-    "No studio e no curso, seu trabalho é pautado pela atenção aos detalhes, respeito à individualidade de cada rosto e dedicação contínua ao aperfeiçoamento profissional.",
+    "Antoniele Santos é Nail Designer e instrutora de cursos Nail, atuando com olhar estético apurado, precisão técnica e atendimento acolhedor para valorizar a beleza natural de cada cliente.",
+    "No studio e no curso, seu trabalho é pautado pela atenção aos detalhes, biossegurança, domínio técnico em unhas e dedicação contínua ao aperfeiçoamento profissional.",
   ],
   differentials: [
     {
-      title: "Visagismo individualizado",
-      text: "Cada procedimento respeita as linhas, simetria e expressão natural de cada cliente.",
+      title: "Técnica e naturalidade",
+      text: "Cada atendimento em unhas respeita o formato das mãos, a saúde da lâmina e a personalização de cada cliente.",
     },
     {
       title: "Cuidado e biossegurança",
-      text: "Protocolos organizados, preparo cuidadoso da pele e materiais selecionados.",
+      text: "Protocolos organizados, preparo cuidadoso e materiais selecionados com rigor profissional.",
     },
     {
       title: "Acabamento refinado",
-      text: "Resultados harmônicos, naturais e pensados para valorizar o olhar sem exageros.",
+      text: "Resultados harmônicos, resistentes e pensados para valorizar suas unhas com elegância.",
     },
   ],
 };
@@ -144,7 +144,7 @@ export const STUDIO_CONTENT: {
   eyebrow: "STUDIO ANTONIELE SANTOS",
   title: "Beleza nos detalhes. Confiança em cada escolha.",
   subtitle:
-    "Procedimentos realizados com técnica, cuidado e atenção à individualidade de cada cliente.",
+    "Além da especialidade em unhas com Antoniele Santos, o studio oferece atendimentos complementares em sobrancelhas, cílios e depilação facial.",
   ctaLabel: "AGENDAR HORÁRIO",
   services: [
     {
@@ -238,24 +238,24 @@ export const STUDIO_CONTENT: {
 };
 
 export const COURSE_CONTENT = {
-  eyebrow: "CURSO ANTONIELE SANTOS · FORMAÇÃO PROFISSIONAL",
+  eyebrow: "CURSO ANTONIELE SANTOS · FORMAÇÃO NAIL",
   title: "TRANSFORME SUA HABILIDADE EM UMA PROFISSÃO.",
   subtitle:
-    "Aprenda técnicas de design de sobrancelhas com um método organizado, conhecimento técnico e prática para desenvolver sua carreira na área da beleza.",
+    "Aprenda técnicas profissionais de Nail Design com um método organizado, conhecimento técnico e prática para desenvolver sua carreira na área das unhas.",
   ctaLabel: "QUERO ME INSCREVER",
   heroImage: "/images/antoniele-curso.png",
-  heroImageAlt: "Antoniele Santos — Curso de Design de Sobrancelhas",
+  heroImageAlt: "Antoniele Santos — Nail Designer e Instrutora",
   presentation:
-    "Uma formação estruturada do zero ao acabamento final, pensada para ensinar não apenas o passo a passo técnico, mas a segurança necessária para atender com excelência.",
+    "Uma formação estruturada do zero ao acabamento final, pensada para ensinar não apenas o passo a passo da mesa Nail, mas a segurança necessária para atender com excelência.",
   differentials: [
     "Método didático e organizado por etapas claras",
-    "Foco em biossegurança, preparação e precisão de alinhamento",
-    "Atenção aos detalhes que elevam o padrão do acabamento final",
+    "Foco em biossegurança, preparação da lâmina e precisão estrutural",
+    "Atenção ao lixamento técnico, curvatura e acabamento impecável",
   ],
   targetAudience: [
-    "Quem deseja iniciar na área da beleza com uma base técnica sólida",
-    "Profissionais que buscam organizar seu método e aprimorar o acabamento",
-    "Pessoas apaixonadas por estética e cuidado personalizado com o olhar",
+    "Quem deseja iniciar na área Nail com uma base técnica sólida",
+    "Manicures e Nail Designers que buscam organizar seu método e aprimorar o acabamento",
+    "Pessoas apaixonadas por estética que desejam construir carreira com unhas",
   ],
   modulesSectionTitle: "O que você vai aprender?",
   modules: [
@@ -264,7 +264,7 @@ export const COURSE_CONTENT = {
       number: "01",
       label: "MÓDULO 01",
       title: "BOAS-VINDAS",
-      description: "Apresentação e introdução à formação.",
+      description: "Apresentação e introdução à formação Nail.",
     },
     {
       id: "mod-02",
@@ -272,7 +272,7 @@ export const COURSE_CONTENT = {
       label: "MÓDULO 02",
       title: "MATERIAIS E BIOSSEGURANÇA",
       description:
-        "Conheça os materiais necessários e os principais cuidados relacionados à biossegurança.",
+        "Conheça os materiais, brocas, insumos necessários e os principais cuidados relacionados à biossegurança.",
     },
     {
       id: "mod-03",
@@ -280,14 +280,14 @@ export const COURSE_CONTENT = {
       label: "MÓDULO 03",
       title: "PREPARAÇÃO",
       description:
-        "Aprenda sobre a preparação necessária antes de iniciar o procedimento.",
+        "Aprenda sobre a preparação correta da lâmina natural antes de iniciar o procedimento.",
     },
     {
       id: "mod-04",
       number: "04",
       label: "MÓDULO 04",
-      title: "APLICAÇÃO E ALINHAMENTO",
-      description: "Conheça as técnicas de aplicação e alinhamento.",
+      title: "APLICAÇÃO E ESTRUTURA",
+      description: "Conheça as técnicas de aplicação, ponto de tensão e construção da estrutura.",
     },
     {
       id: "mod-05",
@@ -295,7 +295,7 @@ export const COURSE_CONTENT = {
       label: "MÓDULO 05",
       title: "ACABAMENTO",
       description:
-        "Aprenda os detalhes que fazem a diferença no resultado final.",
+        "Aprenda os detalhes de lixamento técnico e finalização que fazem diferença no resultado final.",
     },
     {
       id: "mod-06",
@@ -308,7 +308,7 @@ export const COURSE_CONTENT = {
     },
   ] satisfies CourseModule[],
   conversionBanner: {
-    title: "Seu próximo passo na área da beleza começa aqui.",
+    title: "Seu próximo passo na área Nail começa aqui.",
     text: "Conheça o curso da Antoniele Santos e dê o primeiro passo para desenvolver suas habilidades e construir novas oportunidades profissionais.",
     ctaLabel: "QUERO ME INSCREVER",
   },

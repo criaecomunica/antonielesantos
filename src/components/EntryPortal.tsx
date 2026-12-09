@@ -19,14 +19,14 @@ const ENTRY_OPTIONS: EntryOption[] = [
     number: "01",
     title: "QUERO CONHECER O STUDIO",
     description:
-      "Atendimentos especializados em sobrancelhas, cílios e depilação facial.",
+      "Atendimentos especializados em unhas e procedimentos complementares em sobrancelhas, cílios e depilação.",
     target: "#studio",
   },
   {
     number: "02",
     title: "QUERO CONHECER O CURSO",
     description:
-      "Formação profissional estruturada em técnicas de design de sobrancelhas.",
+      "Formação profissional estruturada em técnicas de Nail Design.",
     target: "#curso",
   },
   {
