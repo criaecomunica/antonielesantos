@@ -1,7 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, Check, ChevronDown } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  ChevronDown,
+  Laptop,
+  RefreshCw,
+  Video,
+} from "lucide-react";
 import { COURSE_CONTENT, buildCourseEnrollmentUrl } from "@/data/site-config";
 import { trackConversion } from "@/lib/analytics";
 import { Reveal } from "./MotionPrimitives";
@@ -185,7 +193,7 @@ export function CourseSection() {
       </div>
 
       {/* 3. Seção de Conversão do Curso */}
-      <div className="bg-nude/65 py-14 sm:py-24 border-b border-taupe-borda/55">
+      <div className="bg-offwhite py-14 sm:py-24 border-b border-taupe-borda/55">
         <div className="mx-auto max-w-4xl px-5 sm:px-8 text-center space-y-5 sm:space-y-6">
           <Reveal>
             <p className="editorial-eyebrow text-taupe">
@@ -213,6 +221,80 @@ export function CourseSection() {
                 <ArrowUpRight className="h-4 w-4" />
               </a>
             </div>
+          </Reveal>
+        </div>
+      </div>
+
+      {/* 4. Ritmo de Aprendizado & Formato Online (3 Pilares) */}
+      <div className="bg-nude/85 py-16 sm:py-24 lg:py-28 border-b border-taupe-borda/55">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-12">
+          <Reveal className="mx-auto max-w-2xl text-center">
+            <h3 className="display-section text-cacau">
+              Aprenda no <span className="italic text-taupe">seu ritmo.</span>{" "}
+              Evolua a cada detalhe.
+            </h3>
+            <div className="mt-5 sm:mt-6 space-y-3.5 text-sm sm:text-base leading-relaxed text-taupe-escuro">
+              {COURSE_CONTENT.methodology.paragraphs.map((paragraph, idx) => (
+                <p key={idx}>{paragraph}</p>
+              ))}
+            </div>
+          </Reveal>
+
+          <div className="mt-10 sm:mt-14 grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-3">
+            {COURSE_CONTENT.methodology.cards.map((card, idx) => {
+              const Icon =
+                card.icon === "video"
+                  ? Video
+                  : card.icon === "laptop"
+                    ? Laptop
+                    : RefreshCw;
+              return (
+                <Reveal key={card.number} delay={idx * 0.06} className="h-full">
+                  <div className="flex h-full flex-col justify-between rounded-3xl border border-taupe-borda/60 bg-offwhite p-6 sm:p-8 shadow-[0_18px_45px_-30px_rgba(62,47,38,0.14)] transition-all duration-300 hover:-translate-y-0.5 hover:border-taupe">
+                    <div>
+                      <div className="flex items-start justify-between gap-4">
+                        <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-taupe-borda/55 bg-nude/55 text-taupe">
+                          <Icon className="h-5 w-5" />
+                        </span>
+                        <span className="font-editorial italic text-xl text-taupe-suave">
+                          {card.number}
+                        </span>
+                      </div>
+
+                      <h4 className="mt-6 font-editorial text-xl tracking-[0.04em] text-cacau">
+                        {card.title}
+                      </h4>
+                      <p className="mt-3 text-sm leading-relaxed text-taupe-escuro">
+                        {card.description}
+                      </p>
+                    </div>
+
+                    <div className="mt-8 border-t border-taupe-borda/45 pt-4">
+                      <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-taupe">
+                        {card.footer}
+                      </span>
+                    </div>
+                  </div>
+                </Reveal>
+              );
+            })}
+          </div>
+
+          <Reveal delay={0.18} className="mt-10 sm:mt-12 text-center">
+            <a
+              href={buildCourseEnrollmentUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() =>
+                trackConversion("course_inquiry", {
+                  origin: "course_methodology",
+                })
+              }
+              className="inline-flex w-full sm:w-auto items-center justify-center gap-3 rounded-full bg-taupe px-8 sm:px-10 py-4 text-[11px] sm:text-xs font-medium uppercase tracking-[0.2em] text-branco shadow-[0_14px_34px_-16px_rgba(62,47,38,0.4)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-taupe-escuro"
+            >
+              <span>{COURSE_CONTENT.methodology.ctaLabel}</span>
+              <ArrowRight className="h-4 w-4" />
+            </a>
           </Reveal>
         </div>
       </div>

@@ -376,6 +376,40 @@ export const COURSE_CONTENT = {
     text: "Conheça o curso da Antoniele Santos e dê o primeiro passo para desenvolver suas habilidades e construir novas oportunidades profissionais.",
     ctaLabel: "QUERO ACESSAR O CURSO",
   },
+  methodology: {
+    paragraphs: [
+      "Nem sempre uma única explicação é suficiente para assimilar uma técnica.",
+      "Por isso, o Manicure Perfeita foi desenvolvido com aulas exclusivas que você pode assistir novamente quando precisar, respeitando as condições de acesso do curso.",
+      "Observe, pratique, retome os conteúdos e utilize o conhecimento adquirido como parte da sua jornada profissional.",
+    ],
+    cards: [
+      {
+        number: "01",
+        icon: "video" as const,
+        title: "AULAS EXCLUSIVAS",
+        description:
+          "Conteúdos preparados passo a passo para ensinar preparação, cutilagem russa, alinhamento e acabamento.",
+        footer: "MANICURE PERFEITA",
+      },
+      {
+        number: "02",
+        icon: "laptop" as const,
+        title: "ACESSO ONLINE",
+        description:
+          "Estude de onde estiver, utilizando um dispositivo compatível com a plataforma do curso.",
+        footer: "MANICURE PERFEITA",
+      },
+      {
+        number: "03",
+        icon: "refresh" as const,
+        title: "POSSIBILIDADE DE REVISÃO",
+        description:
+          "Reveja as aulas disponíveis sempre que precisar para reforçar o aprendizado e retomar explicações importantes.",
+        footer: "MANICURE PERFEITA",
+      },
+    ],
+    ctaLabel: "QUERO ACESSAR O CURSO",
+  },
 };
 
 export const CONTACT_CONTENT = {
