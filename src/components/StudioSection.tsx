@@ -148,19 +148,12 @@ export function StudioSection() {
                     role="option"
                     aria-selected={isSelected}
                     onClick={() => handleSelectService(idx)}
-                    className={`snap-start inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-xs transition-all duration-200 ${
+                    className={`snap-start inline-flex shrink-0 items-center rounded-full px-4 py-2 text-xs transition-all duration-200 ${
                       isSelected
                         ? "bg-taupe text-branco font-medium shadow-xs"
                         : "border border-taupe-borda/70 bg-nude/55 text-cacau/85 hover:bg-nude"
                     }`}
                   >
-                    <span
-                      className={`font-editorial italic text-sm ${
-                        isSelected ? "text-nude" : "text-taupe"
-                      }`}
-                    >
-                      {service.number}
-                    </span>
                     <span className="whitespace-nowrap">{service.title}</span>
                   </button>
                 );
@@ -188,26 +181,15 @@ export function StudioSection() {
                           : "border border-transparent hover:bg-nude/45"
                       }`}
                     >
-                      <div className="flex items-baseline gap-3.5">
-                        <span
-                          className={`font-editorial italic text-base transition-colors duration-300 ${
-                            isSelected
-                              ? "text-taupe"
-                              : "text-taupe-suave group-hover:text-taupe"
-                          }`}
-                        >
-                          {service.number}
-                        </span>
-                        <span
-                          className={`text-sm sm:text-base transition-all duration-300 ${
-                            isSelected
-                              ? "font-medium text-cacau translate-x-0.5"
-                              : "font-normal text-cacau/80 group-hover:text-cacau group-hover:translate-x-0.5"
-                          }`}
-                        >
-                          {service.title}
-                        </span>
-                      </div>
+                      <span
+                        className={`text-sm sm:text-base transition-all duration-300 ${
+                          isSelected
+                            ? "font-medium text-cacau translate-x-0.5"
+                            : "font-normal text-cacau/80 group-hover:text-cacau group-hover:translate-x-0.5"
+                        }`}
+                      >
+                        {service.title}
+                      </span>
 
                       <ArrowRight
                         className={`h-4 w-4 shrink-0 transition-all duration-300 ${
@@ -227,11 +209,11 @@ export function StudioSection() {
           <div className="lg:col-span-6 flex justify-center lg:justify-end">
             <Reveal delay={0.12} className="w-full max-w-[480px]">
               <div className="rounded-[1.75rem] sm:rounded-[2rem] border border-taupe-borda/60 bg-nude/45 p-3 sm:p-4 shadow-[0_20px_50px_-30px_rgba(62,47,38,0.16)]">
-                {/* Área de fotografia compacta com proporção equilibrada e swipe no mobile */}
+                {/* Área de fotografia limpa sem números ou textos sobrepostos */}
                 <div
                   onTouchStart={handleTouchStart}
                   onTouchEnd={handleTouchEnd}
-                  className="relative h-[260px] sm:h-[330px] lg:h-[360px] w-full overflow-hidden rounded-[1.35rem] sm:rounded-[1.5rem] bg-nude select-none touch-pan-y"
+                  className="relative h-[280px] sm:h-[360px] lg:h-[400px] w-full overflow-hidden rounded-[1.35rem] sm:rounded-[1.5rem] bg-nude select-none touch-pan-y"
                 >
                   <AnimatePresence initial={false} mode="wait">
                     <motion.div
@@ -278,77 +260,49 @@ export function StudioSection() {
                       <ChevronRight className="h-5 w-5" />
                     </button>
                   </div>
-
-                  {/* Contador discreto no canto superior */}
-                  <span className="absolute left-3.5 top-3.5 rounded-full bg-offwhite/90 px-3.5 py-1 text-[10px] font-medium uppercase tracking-[0.2em] text-taupe-escuro border border-taupe-borda/60">
-                    {String(activeSlideIndex + 1).padStart(2, "0")} /{" "}
-                    {String(slides.length).padStart(2, "0")}
-                  </span>
                 </div>
 
-                {/* Rodapé do carrossel: descrição do procedimento selecionado, indicadores e CTA */}
-                <div className="mt-4 sm:mt-5 space-y-5 px-2">
-                  {/* Indicadores de posição */}
-                  <div className="flex flex-wrap items-center justify-between gap-4">
-                    <div
-                      role="tablist"
-                      aria-label="Indicadores de posição do carrossel"
-                      className="flex items-center gap-2"
-                    >
-                      {slides.map((slide, idx) => {
-                        const isActive = idx === activeSlideIndex;
-                        return (
-                          <button
-                            key={slide.id}
-                            type="button"
-                            role="tab"
-                            aria-selected={isActive}
-                            aria-label={`Ver ${slide.service.title}`}
-                            onClick={() => goToSlide(idx)}
-                            className={`h-1.5 rounded-full transition-all duration-300 ${
-                              isActive
-                                ? "w-7 bg-taupe"
-                                : "w-2 bg-taupe-borda hover:bg-taupe-suave"
-                            }`}
-                          />
-                        );
-                      })}
-                    </div>
-
-                    <span className="text-[11px] uppercase tracking-[0.18em] text-taupe">
-                      Deslize ou selecione na lista
-                    </span>
+                {/* Rodapé limpo: indicadores de posição e botão de agendamento */}
+                <div className="mt-4 space-y-4 px-1">
+                  <div
+                    role="tablist"
+                    aria-label="Indicadores de posição do carrossel"
+                    className="flex flex-wrap items-center justify-center gap-2"
+                  >
+                    {slides.map((slide, idx) => {
+                      const isActive = idx === activeSlideIndex;
+                      return (
+                        <button
+                          key={slide.id}
+                          type="button"
+                          role="tab"
+                          aria-selected={isActive}
+                          aria-label={`Ver ${slide.service.title}`}
+                          onClick={() => goToSlide(idx)}
+                          className={`h-1.5 rounded-full transition-all duration-300 ${
+                            isActive
+                              ? "w-7 bg-taupe"
+                              : "w-2 bg-taupe-borda hover:bg-taupe-suave"
+                          }`}
+                        />
+                      );
+                    })}
                   </div>
 
-                  {/* Detalhe do procedimento ativo + botão AGENDAR HORÁRIO */}
-                  <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-4 border-t border-taupe-borda/55">
-                    <div className="space-y-1 max-w-md">
-                      <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-taupe">
-                        PROCEDIMENTO {activeService.number}
-                      </p>
-                      <h3 className="font-editorial text-xl sm:text-2xl text-cacau">
-                        {activeService.title}
-                      </h3>
-                      <p className="text-sm leading-relaxed text-taupe-escuro">
-                        {activeService.description}
-                      </p>
-                    </div>
-
-                    <a
-                      href={buildWhatsAppUrl(activeService.whatsappMessage)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() =>
-                        trackConversion("schedule_studio", {
-                          service: activeService.title,
-                        })
-                      }
-                      className="inline-flex w-full sm:w-auto shrink-0 items-center justify-center gap-2.5 rounded-full bg-taupe px-7 py-3.5 text-[11px] font-medium uppercase tracking-[0.18em] text-branco transition-all duration-300 hover:-translate-y-0.5 hover:bg-taupe-escuro"
-                    >
-                      <span>{STUDIO_CONTENT.ctaLabel}</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
-                  </div>
+                  <a
+                    href={buildWhatsAppUrl(activeService.whatsappMessage)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() =>
+                      trackConversion("schedule_studio", {
+                        service: activeService.title,
+                      })
+                    }
+                    className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-taupe px-7 py-3.5 text-[11px] font-medium uppercase tracking-[0.18em] text-branco transition-all duration-300 hover:-translate-y-0.5 hover:bg-taupe-escuro"
+                  >
+                    <span>{STUDIO_CONTENT.ctaLabel}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
                 </div>
               </div>
             </Reveal>
