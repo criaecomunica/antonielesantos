@@ -54,8 +54,8 @@ export const SITE_CONFIG = {
       "Olá, Antoniele! Gostaria de agendar um horário no Studio.",
     whatsappCourseMessage:
       "Olá, Antoniele! Gostaria de saber mais e me inscrever no Curso de Nail Designer.",
-    /** Link externo de inscrição (opcional). Se vazio, direciona para o WhatsApp do curso. */
-    courseEnrollmentUrl: "",
+    /** Link externo de inscrição / checkout do curso */
+    courseEnrollmentUrl: "https://pay.kiwify.com.br/F81tZoY",
     instagramHandle: "@neli.naildesigner",
     instagramUrl: "https://www.instagram.com/neli.naildesigner",
     addressLine: "Localização do Studio",
