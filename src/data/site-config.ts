@@ -318,48 +318,65 @@ export const COURSE_CONTENT = {
       id: "mod-01",
       number: "01",
       label: "MÓDULO 01",
-      title: "BOAS-VINDAS",
-      description: "Apresentação e introdução à formação Nail.",
+      title: "Boas-vindas",
+      description:
+        "Seja bem-vinda ao Manicure Perfeita! Aqui a Antoniele apresenta os módulos do curso e deixa um recado importante: não desista. Assista e pratique quantas vezes for preciso, porque cada repetição deixa você mais perto da manicure perfeita.",
     },
     {
       id: "mod-02",
       number: "02",
       label: "MÓDULO 02",
-      title: "MATERIAIS E BIOSSEGURANÇA",
+      title: "Materiais e Biossegurança",
       description:
-        "Conheça os materiais, brocas, insumos necessários e os principais cuidados relacionados à biossegurança.",
+        "Neste módulo a Antoniele mostra os materiais que usa no dia a dia do estúdio e conta como cuida da biossegurança em cada atendimento. É uma conversa sobre a importância da higiene e dos cuidados que garantem segurança para a cliente e para a profissional.",
     },
     {
       id: "mod-03",
       number: "03",
       label: "MÓDULO 03",
-      title: "PREPARAÇÃO",
+      title: "Preparação e Lixamento",
       description:
-        "Aprenda sobre a preparação correta da lâmina natural antes de iniciar o procedimento.",
+        "Aqui você vê como a Antoniele prepara a unha antes de qualquer aplicação: o formato, o lixamento na medida certa e a remoção do brilho sem afinar a lâmina. Uma boa preparação é o que garante aderência e durabilidade em todo o resto do trabalho.",
     },
     {
       id: "mod-04",
       number: "04",
       label: "MÓDULO 04",
-      title: "APLICAÇÃO E ESTRUTURA",
-      description: "Conheça as técnicas de aplicação, ponto de tensão e construção da estrutura.",
+      title: "Cutícula Russa",
+      description:
+        "Nesta etapa a Antoniele mostra, passo a passo, como faz a cutilagem russa com a broca: o movimento certo, a delicadeza ao redor da unha e o cuidado para não agredir a pele. O resultado é uma cutícula limpa e alinhada, que deixa a esmaltação perfeita e com acabamento de estúdio.",
     },
     {
       id: "mod-05",
       number: "05",
       label: "MÓDULO 05",
-      title: "ACABAMENTO",
+      title: "Aplicação do Alinhamento",
       description:
-        "Aprenda os detalhes de lixamento técnico e finalização que fazem diferença no resultado final.",
+        "Aqui a Antoniele mostra como aplica o alinhamento de lâmina: a quantidade certa de produto, como posicionar e nivelar a unha e como construir a curvatura ideal. O resultado é uma unha mais resistente, uniforme e pronta para receber a esmaltação com um acabamento impecável.",
     },
     {
       id: "mod-06",
       number: "06",
       label: "MÓDULO 06",
-      title: "BÔNUS",
+      title: "Esmaltação em Gel",
       description:
-        "Espaço reservado para os conteúdos extras disponibilizados pela Antoniele. (Conteúdo editável conforme disponibilidade da turma.)",
-      isEditable: true,
+        "Nesta etapa você acompanha a esmaltação em gel do início ao fim: camadas finas, rente à cutícula, sem escorrer para a pele e com a cura certa na cabine. É o momento de ver a cor ganhar vida com brilho e uniformidade.",
+    },
+    {
+      id: "mod-07",
+      number: "07",
+      label: "MÓDULO 07",
+      title: "Acabamento",
+      description:
+        "Para fechar, a Antoniele mostra os detalhes que fazem a diferença: a camada de top, a limpeza ao redor da unha e a finalização com óleo. São esses cuidados que deixam o trabalho com cara de estúdio e fazem a cliente voltar.",
+    },
+    {
+      id: "mod-08",
+      number: "08",
+      label: "MÓDULO 08",
+      title: "Bônus: Estilo de Fotografia",
+      description:
+        "Um trabalho bonito merece uma foto à altura. Neste bônus a Antoniele mostra como fotografa as unhas para o Instagram, com dicas de luz, posição da mão e enquadramento para valorizar seu trabalho e atrair novas clientes.",
     },
   ] satisfies CourseModule[],
   conversionBanner: {
