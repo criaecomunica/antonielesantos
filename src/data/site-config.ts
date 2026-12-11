@@ -358,22 +358,14 @@ export const COURSE_CONTENT = {
       id: "mod-06",
       number: "06",
       label: "MÓDULO 06",
-      title: "Esmaltação em Gel",
+      title: "Esmaltação em Gel e Acabamento",
       description:
-        "Nesta etapa você acompanha a esmaltação em gel do início ao fim: camadas finas, rente à cutícula, sem escorrer para a pele e com a cura certa na cabine. É o momento de ver a cor ganhar vida com brilho e uniformidade.",
+        "Nesta etapa você acompanha a esmaltação em gel do início ao fim — camadas finas, rente à cutícula, sem escorrer para a pele e com a cura certa na cabine — junto aos detalhes de acabamento que fazem a diferença: camada de top, limpeza ao redor da unha e finalização com óleo para deixar o trabalho com cara de estúdio e fazer a cliente voltar.",
     },
     {
       id: "mod-07",
       number: "07",
       label: "MÓDULO 07",
-      title: "Acabamento",
-      description:
-        "Para fechar, a Antoniele mostra os detalhes que fazem a diferença: a camada de top, a limpeza ao redor da unha e a finalização com óleo. São esses cuidados que deixam o trabalho com cara de estúdio e fazem a cliente voltar.",
-    },
-    {
-      id: "mod-08",
-      number: "08",
-      label: "MÓDULO 08",
       title: "Bônus: Estilo de Fotografia",
       description:
         "Um trabalho bonito merece uma foto à altura. Neste bônus a Antoniele mostra como fotografa as unhas para o Instagram, com dicas de luz, posição da mão e enquadramento para valorizar seu trabalho e atrair novas clientes.",
