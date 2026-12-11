@@ -297,7 +297,7 @@ export const COURSE_CONTENT = {
   title: "TRANSFORME SUA HABILIDADE EM UMA PROFISSÃO.",
   subtitle:
     "Aprenda técnicas profissionais de Nail Design com um método organizado, conhecimento técnico e prática para desenvolver sua carreira na área das unhas.",
-  ctaLabel: "QUERO ME INSCREVER",
+  ctaLabel: "QUERO ACESSAR O CURSO",
   heroImage: "/images/antoniele-curso.png",
   heroImageAlt: "Antoniele Santos — Nail Designer e Instrutora",
   presentation:
@@ -374,7 +374,7 @@ export const COURSE_CONTENT = {
   conversionBanner: {
     title: "Seu próximo passo na área Nail começa aqui.",
     text: "Conheça o curso da Antoniele Santos e dê o primeiro passo para desenvolver suas habilidades e construir novas oportunidades profissionais.",
-    ctaLabel: "QUERO ME INSCREVER",
+    ctaLabel: "QUERO ACESSAR O CURSO",
   },
 };
 
