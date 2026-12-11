@@ -171,7 +171,7 @@ export function StudioSection() {
               <div
                 role="listbox"
                 aria-label="Serviços do Studio Antoniele Santos"
-                className="space-y-1.5"
+                className="space-y-1"
               >
                 {STUDIO_CONTENT.services.map((service, idx) => {
                   const isSelected = idx === activeServiceIndex;
@@ -182,7 +182,7 @@ export function StudioSection() {
                       role="option"
                       aria-selected={isSelected}
                       onClick={() => handleSelectService(idx)}
-                      className={`group relative flex w-full items-center justify-between gap-4 rounded-2xl py-3.5 sm:py-4 px-4 sm:px-5 text-left transition-all duration-300 ${
+                      className={`group relative flex w-full items-center justify-between gap-4 rounded-2xl py-2.5 px-4 text-left transition-all duration-300 ${
                         isSelected
                           ? "bg-nude/85 border border-taupe-borda/70"
                           : "border border-transparent hover:bg-nude/45"

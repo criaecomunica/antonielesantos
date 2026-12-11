@@ -144,12 +144,67 @@ export const STUDIO_CONTENT: {
   eyebrow: "STUDIO ANTONIELE SANTOS",
   title: "Beleza nos detalhes. Confiança em cada escolha.",
   subtitle:
-    "Além da especialidade em unhas com Antoniele Santos, o studio oferece atendimentos complementares em sobrancelhas, cílios e depilação facial.",
+    "Atendimentos especializados em unhas como foco principal do studio, além de procedimentos complementares em sobrancelhas, cílios e depilação facial.",
   ctaLabel: "AGENDAR HORÁRIO",
   services: [
     {
-      id: "design-sobrancelhas",
+      id: "alongamento",
       number: "01",
+      title: "Alongamento",
+      description:
+        "Alongamento estruturado com naturalidade, resistência e acabamento impecável.",
+      image: "/images/servicos/nail-01-alongamento.jpg",
+      imageAlt: "Alongamento de unhas — Studio Antoniele Santos",
+      whatsappMessage:
+        "Olá, Antoniele! Gostaria de agendar um horário para Alongamento de unhas.",
+    },
+    {
+      id: "alinhamento-lamina",
+      number: "02",
+      title: "Alinhamento de lâmina",
+      description:
+        "Nivelamento e proteção da lâmina natural para unhas fortes, uniformes e saudáveis.",
+      image: "/images/servicos/nail-02-alinhamento.jpg",
+      imageAlt: "Alinhamento de lâmina — Studio Antoniele Santos",
+      whatsappMessage:
+        "Olá, Antoniele! Gostaria de agendar um horário para Alinhamento de lâmina.",
+    },
+    {
+      id: "esmaltacao-gel",
+      number: "03",
+      title: "Esmaltação em gel Manicure e pedicure",
+      description:
+        "Brilho prolongado e esmaltação em gel com acabamento uniforme para mãos e pés.",
+      image: "/images/servicos/nail-03-esmaltacao-gel-1.jpg",
+      imageAlt:
+        "Esmaltação em gel Manicure e pedicure — Studio Antoniele Santos",
+      images: [
+        {
+          src: "/images/servicos/nail-03-esmaltacao-gel-1.jpg",
+          alt: "Esmaltação em gel em tom marrom — Studio Antoniele Santos",
+        },
+        {
+          src: "/images/servicos/nail-03-esmaltacao-gel-2.jpg",
+          alt: "Esmaltação em gel em tom lilás — Studio Antoniele Santos",
+        },
+      ],
+      whatsappMessage:
+        "Olá, Antoniele! Gostaria de agendar um horário para Esmaltação em gel Manicure e pedicure.",
+    },
+    {
+      id: "manicure-pedicure-tradicional",
+      number: "04",
+      title: "Manicure e pedicure Tradicional",
+      description:
+        "Cuidado completo com cuticulagem delicada, higienização e esmaltação tradicional.",
+      image: "/images/servicos/nail-04-tradicional.jpg",
+      imageAlt: "Manicure e pedicure Tradicional — Studio Antoniele Santos",
+      whatsappMessage:
+        "Olá, Antoniele! Gostaria de agendar um horário para Manicure e pedicure Tradicional.",
+    },
+    {
+      id: "design-sobrancelhas",
+      number: "05",
       title: "Design de sobrancelhas",
       description:
         "Valorização do formato natural do rosto através de um design personalizado.",
@@ -160,7 +215,7 @@ export const STUDIO_CONTENT: {
     },
     {
       id: "design-henna",
-      number: "02",
+      number: "06",
       title: "Design de sobrancelhas com henna",
       description:
         "Definição e preenchimento das sobrancelhas com henna.",
@@ -171,7 +226,7 @@ export const STUDIO_CONTENT: {
     },
     {
       id: "design-tintura",
-      number: "03",
+      number: "07",
       title: "Design de sobrancelhas com tintura",
       description:
         "Realce dos fios com coloração específica para sobrancelhas.",
@@ -182,7 +237,7 @@ export const STUDIO_CONTENT: {
     },
     {
       id: "brow-lamination",
-      number: "04",
+      number: "08",
       title: "Brow Lamination",
       description:
         "Técnica que alinha e proporciona um efeito de sobrancelhas mais preenchidas e organizadas.",
@@ -193,7 +248,7 @@ export const STUDIO_CONTENT: {
     },
     {
       id: "lash-lifting",
-      number: "05",
+      number: "09",
       title: "Lash Lifting",
       description:
         "Realce da curvatura natural dos cílios, proporcionando um olhar mais destacado.",
@@ -204,7 +259,7 @@ export const STUDIO_CONTENT: {
     },
     {
       id: "depilacao-buco",
-      number: "06",
+      number: "10",
       title: "Depilação de buço com cera quente",
       description: "Remoção dos pelos da região do buço.",
       image: "/images/servicos/06-depilacao-buco.jpg",
@@ -214,7 +269,7 @@ export const STUDIO_CONTENT: {
     },
     {
       id: "depilacao-facial",
-      number: "07",
+      number: "11",
       title: "Depilação facial com cera quente",
       description:
         "Remoção dos pelos faciais com cuidado e precisão.",
@@ -225,7 +280,7 @@ export const STUDIO_CONTENT: {
     },
     {
       id: "extensao-cilios",
-      number: "08",
+      number: "12",
       title: "Extensão de cílios",
       description:
         "Realce do olhar através da aplicação de extensões de cílios.",
