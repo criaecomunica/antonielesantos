@@ -2,7 +2,11 @@
 
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
-import { buildWhatsAppUrl, SITE_CONFIG } from "@/data/site-config";
+import {
+  buildCourseEnrollmentUrl,
+  buildWhatsAppUrl,
+  SITE_CONFIG,
+} from "@/data/site-config";
 import { trackConversion } from "@/lib/analytics";
 
 const NAV_ITEMS = [
@@ -140,8 +144,13 @@ export function Header() {
               AGENDAR HORÁRIO
             </a>
             <a
-              href="#curso"
-              onClick={() => setMobileOpen(false)}
+              href={buildCourseEnrollmentUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => {
+                trackConversion("course_inquiry", { origin: "mobile_menu" });
+                setMobileOpen(false);
+              }}
               className="flex w-full items-center justify-center rounded-full border border-taupe-borda px-6 py-4 text-xs font-medium uppercase tracking-[0.2em] text-cacau transition-colors hover:border-taupe hover:text-taupe"
             >
               CONHEÇA O CURSO

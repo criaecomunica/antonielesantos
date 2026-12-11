@@ -1,6 +1,7 @@
 "use client";
 
-import { HERO_CONTENT } from "@/data/site-config";
+import { HERO_CONTENT, buildCourseEnrollmentUrl } from "@/data/site-config";
+import { trackConversion } from "@/lib/analytics";
 import { Reveal } from "./MotionPrimitives";
 
 export function HeroSection() {
@@ -58,7 +59,12 @@ export function HeroSection() {
                 {HERO_CONTENT.primaryCta}
               </a>
               <a
-                href="#curso"
+                href={buildCourseEnrollmentUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() =>
+                  trackConversion("course_inquiry", { origin: "hero" })
+                }
                 className="inline-flex items-center justify-center rounded-full border border-taupe-borda bg-nude/50 px-7 py-3.5 sm:px-8 sm:py-4 text-[11px] sm:text-xs font-medium uppercase tracking-[0.2em] text-cacau transition-all duration-300 hover:-translate-y-0.5 hover:border-taupe hover:bg-nude"
               >
                 {HERO_CONTENT.secondaryCta}
