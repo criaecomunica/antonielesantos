@@ -3,8 +3,6 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { buildCourseEnrollmentUrl } from "@/data/site-config";
-import { trackConversion } from "@/lib/analytics";
 
 const PORTAL_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const SESSION_KEY = "antoniele_santos_portal_seen";
@@ -12,7 +10,6 @@ const SESSION_KEY = "antoniele_santos_portal_seen";
 interface EntryOption {
   title: string;
   target: "#studio" | "#curso" | "#inicio";
-  isExternalCourse?: boolean;
 }
 
 const ENTRY_OPTIONS: EntryOption[] = [
@@ -23,7 +20,6 @@ const ENTRY_OPTIONS: EntryOption[] = [
   {
     title: "QUERO CONHECER O CURSO",
     target: "#curso",
-    isExternalCourse: true,
   },
   {
     title: "ACESSAR O SITE",
@@ -138,56 +134,27 @@ export function EntryPortal() {
               aria-label="Escolha como deseja começar"
               className="flex w-full flex-col gap-3.5 sm:gap-4"
             >
-              {ENTRY_OPTIONS.map((option, idx) =>
-                option.isExternalCourse ? (
-                  <motion.a
-                    key={option.target}
-                    href={buildCourseEnrollmentUrl()}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => {
-                      trackConversion("course_inquiry", {
-                        origin: "entry_portal",
-                      });
-                      markPortalSeen();
-                    }}
-                    initial={prefersReduced ? false : { opacity: 0, y: 14 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{
-                      duration: 0.5,
-                      delay: 0.25 + idx * 0.1,
-                      ease: PORTAL_EASE,
-                    }}
-                    className={buttonClasses}
-                  >
-                    <span>{option.title}</span>
-                    <ArrowRight
-                      aria-hidden="true"
-                      className="absolute right-4 sm:right-5 h-4 w-4 opacity-85 transition-transform duration-300 group-hover:translate-x-1"
-                    />
-                  </motion.a>
-                ) : (
-                  <motion.button
-                    key={option.target}
-                    type="button"
-                    onClick={() => handleEnter(option.target)}
-                    initial={prefersReduced ? false : { opacity: 0, y: 14 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{
-                      duration: 0.5,
-                      delay: 0.25 + idx * 0.1,
-                      ease: PORTAL_EASE,
-                    }}
-                    className={buttonClasses}
-                  >
-                    <span>{option.title}</span>
-                    <ArrowRight
-                      aria-hidden="true"
-                      className="absolute right-4 sm:right-5 h-4 w-4 opacity-85 transition-transform duration-300 group-hover:translate-x-1"
-                    />
-                  </motion.button>
-                )
-              )}
+              {ENTRY_OPTIONS.map((option, idx) => (
+                <motion.button
+                  key={option.target}
+                  type="button"
+                  onClick={() => handleEnter(option.target)}
+                  initial={prefersReduced ? false : { opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.5,
+                    delay: 0.25 + idx * 0.1,
+                    ease: PORTAL_EASE,
+                  }}
+                  className={buttonClasses}
+                >
+                  <span>{option.title}</span>
+                  <ArrowRight
+                    aria-hidden="true"
+                    className="absolute right-4 sm:right-5 h-4 w-4 opacity-85 transition-transform duration-300 group-hover:translate-x-1"
+                  />
+                </motion.button>
+              ))}
             </nav>
           </div>
         </motion.div>
