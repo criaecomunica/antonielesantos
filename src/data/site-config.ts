@@ -402,9 +402,7 @@ export const COURSE_CONTENT = {
   },
   methodology: {
     paragraphs: [
-      "Nem sempre uma única explicação é suficiente para assimilar uma técnica.",
-      "Por isso, o Manicure Perfeita foi desenvolvido com aulas exclusivas que você pode assistir novamente quando precisar, respeitando as condições de acesso do curso.",
-      "Observe, pratique, retome os conteúdos e utilize o conhecimento adquirido como parte da sua jornada profissional.",
+      "O Manicure Perfeita reúne aulas exclusivas para você assistir, praticar e revisar sempre que precisar, evoluindo com segurança em cada atendimento.",
     ],
     cards: [
       {

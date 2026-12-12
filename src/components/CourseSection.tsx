@@ -228,12 +228,13 @@ export function CourseSection() {
       {/* 4. Ritmo de Aprendizado & Formato Online (3 Pilares) */}
       <div className="bg-nude/85 py-16 sm:py-24 lg:py-28 border-b border-taupe-borda/55">
         <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-12">
-          <Reveal className="mx-auto max-w-2xl text-center">
+          <Reveal className="mx-auto max-w-3xl text-center">
             <h3 className="display-section text-cacau">
-              Aprenda no <span className="italic text-taupe">seu ritmo.</span>{" "}
+              Aprenda no <span className="italic text-taupe">seu ritmo.</span>
+              <br />
               Evolua a cada detalhe.
             </h3>
-            <div className="mt-5 sm:mt-6 space-y-3.5 text-sm sm:text-base leading-relaxed text-taupe-escuro">
+            <div className="mx-auto mt-4 sm:mt-5 max-w-xl space-y-2.5 text-sm sm:text-base leading-relaxed text-taupe-escuro">
               {COURSE_CONTENT.methodology.paragraphs.map((paragraph, idx) => (
                 <p key={idx}>{paragraph}</p>
               ))}
