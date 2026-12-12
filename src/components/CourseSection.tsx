@@ -118,7 +118,7 @@ export function CourseSection() {
                   width={401}
                   height={481}
                   loading="lazy"
-                  className="h-[340px] sm:h-[480px] lg:h-[530px] xl:h-[660px] w-auto max-w-full object-contain object-bottom"
+                  className="h-[310px] sm:h-[480px] lg:h-[530px] xl:h-[660px] w-auto max-w-full object-contain object-bottom"
                 />
               </Reveal>
             </div>
@@ -126,8 +126,8 @@ export function CourseSection() {
         </div>
       </div>
 
-      {/* 2. Conteúdo Programático — Acordeão Interativo dos 6 Módulos */}
-      <div className="bg-nude py-14 sm:py-24 lg:py-28 border-b border-taupe-borda/55">
+      {/* 2. Conteúdo Programático — Acordeão Interativo dos Módulos */}
+      <div className="bg-nude py-12 sm:py-24 lg:py-28 border-b border-taupe-borda/55">
         <div className="mx-auto max-w-5xl px-5 sm:px-8 lg:px-12">
           <Reveal className="text-center max-w-2xl mx-auto">
             <p className="editorial-eyebrow text-taupe">ESTRUTURA DO CURSO</p>
@@ -178,7 +178,7 @@ export function CourseSection() {
                   {isOpen ? (
                     <div
                       id={`panel-${mod.id}`}
-                      className="px-5 pb-6 sm:px-8 sm:pb-7 pt-1"
+                      className="px-4 pb-5 sm:px-8 sm:pb-7 pt-0.5"
                     >
                       <p className="text-sm sm:text-base leading-relaxed text-taupe-escuro max-w-3xl">
                         {mod.description}
@@ -226,7 +226,7 @@ export function CourseSection() {
       </div>
 
       {/* 4. Ritmo de Aprendizado & Formato Online (3 Pilares) */}
-      <div className="bg-nude/85 py-16 sm:py-24 lg:py-28 border-b border-taupe-borda/55">
+      <div className="bg-nude/85 py-12 sm:py-24 lg:py-28 border-b border-taupe-borda/55">
         <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-12">
           <Reveal className="mx-auto max-w-3xl text-center">
             <h3 className="display-section text-cacau">
@@ -241,7 +241,7 @@ export function CourseSection() {
             </div>
           </Reveal>
 
-          <div className="mt-10 sm:mt-14 grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-3">
+          <div className="mt-8 sm:mt-14 grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-3">
             {COURSE_CONTENT.methodology.cards.map((card, idx) => {
               const Icon =
                 card.icon === "video"
@@ -251,26 +251,26 @@ export function CourseSection() {
                     : RefreshCw;
               return (
                 <Reveal key={card.number} delay={idx * 0.06} className="h-full">
-                  <div className="flex h-full flex-col justify-between rounded-3xl border border-taupe-borda/60 bg-offwhite p-6 sm:p-8 shadow-[0_18px_45px_-30px_rgba(62,47,38,0.14)] transition-all duration-300 hover:-translate-y-0.5 hover:border-taupe">
+                  <div className="flex h-full flex-col justify-between rounded-2xl sm:rounded-3xl border border-taupe-borda/60 bg-offwhite p-5 sm:p-8 shadow-[0_18px_45px_-30px_rgba(62,47,38,0.14)] transition-all duration-300 hover:-translate-y-0.5 hover:border-taupe">
                     <div>
                       <div className="flex items-start justify-between gap-4">
-                        <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-taupe-borda/55 bg-nude/55 text-taupe">
-                          <Icon className="h-5 w-5" />
+                        <span className="inline-flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-2xl border border-taupe-borda/55 bg-nude/55 text-taupe">
+                          <Icon className="h-4.5 w-4.5 sm:h-5 sm:w-5" />
                         </span>
-                        <span className="font-editorial italic text-xl text-taupe-suave">
+                        <span className="font-editorial italic text-lg sm:text-xl text-taupe-suave">
                           {card.number}
                         </span>
                       </div>
 
-                      <h4 className="mt-6 font-editorial text-xl tracking-[0.04em] text-cacau">
+                      <h4 className="mt-4 sm:mt-6 font-editorial text-lg sm:text-xl tracking-[0.04em] text-cacau">
                         {card.title}
                       </h4>
-                      <p className="mt-3 text-sm leading-relaxed text-taupe-escuro">
+                      <p className="mt-2 sm:mt-3 text-sm leading-relaxed text-taupe-escuro">
                         {card.description}
                       </p>
                     </div>
 
-                    <div className="mt-8 border-t border-taupe-borda/45 pt-4">
+                    <div className="mt-6 sm:mt-8 border-t border-taupe-borda/45 pt-3.5 sm:pt-4">
                       <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-taupe">
                         {card.footer}
                       </span>
@@ -281,7 +281,7 @@ export function CourseSection() {
             })}
           </div>
 
-          <Reveal delay={0.18} className="mt-10 sm:mt-12 text-center">
+          <Reveal delay={0.18} className="mt-8 sm:mt-12 text-center">
             <a
               href={buildCourseEnrollmentUrl()}
               target="_blank"
@@ -291,7 +291,7 @@ export function CourseSection() {
                   origin: "course_methodology",
                 })
               }
-              className="inline-flex w-full sm:w-auto items-center justify-center gap-3 rounded-full bg-taupe px-8 sm:px-10 py-4 text-[11px] sm:text-xs font-medium uppercase tracking-[0.2em] text-branco shadow-[0_14px_34px_-16px_rgba(62,47,38,0.4)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-taupe-escuro"
+              className="inline-flex w-full sm:w-auto items-center justify-center gap-3 rounded-full bg-taupe px-7 sm:px-10 py-3.5 sm:py-4 text-[11px] sm:text-xs font-medium uppercase tracking-[0.2em] text-branco shadow-[0_14px_34px_-16px_rgba(62,47,38,0.4)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-taupe-escuro"
             >
               <span>{COURSE_CONTENT.methodology.ctaLabel}</span>
               <ArrowRight className="h-4 w-4" />

@@ -177,7 +177,7 @@ export function StudioSection() {
               <div
                 role="tablist"
                 aria-label="Categorias de serviços"
-                className="flex flex-wrap items-center gap-2"
+                className="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:items-center"
               >
                 {STUDIO_CATEGORIES.map((cat) => {
                   const isOpen = openCategory === cat.id;
@@ -189,7 +189,7 @@ export function StudioSection() {
                       aria-expanded={isOpen}
                       aria-selected={isOpen}
                       onClick={() => handleToggleCategory(cat.id)}
-                      className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs uppercase tracking-[0.16em] transition-all duration-200 ${
+                      className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-full px-2.5 sm:px-5 py-2.5 text-[11px] sm:text-xs uppercase tracking-[0.1em] sm:tracking-[0.16em] transition-all duration-200 ${
                         isOpen
                           ? "bg-taupe text-branco font-medium shadow-xs"
                           : "border border-taupe-borda/70 bg-nude/55 text-cacau hover:bg-nude"
@@ -197,7 +197,7 @@ export function StudioSection() {
                     >
                       <span>{cat.label}</span>
                       <ChevronDown
-                        className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                        className={`h-3.5 w-3.5 shrink-0 transition-transform duration-200 ${
                           isOpen ? "rotate-180" : ""
                         }`}
                       />
@@ -334,7 +334,7 @@ export function StudioSection() {
                 <div
                   onTouchStart={handleTouchStart}
                   onTouchEnd={handleTouchEnd}
-                  className="relative h-[280px] sm:h-[360px] lg:h-[400px] w-full overflow-hidden rounded-[1.35rem] sm:rounded-[1.5rem] bg-nude select-none touch-pan-y"
+                  className="relative h-[250px] sm:h-[360px] lg:h-[400px] w-full overflow-hidden rounded-[1.35rem] sm:rounded-[1.5rem] bg-nude select-none touch-pan-y"
                 >
                   <AnimatePresence initial={false} mode="wait">
                     <motion.div

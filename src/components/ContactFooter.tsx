@@ -244,7 +244,7 @@ export function ContactFooter() {
               </a>
             </nav>
 
-            <div className="md:col-span-3 flex flex-col md:items-end gap-2.5">
+            <div className="md:col-span-3 flex flex-row flex-wrap gap-x-6 gap-y-2.5 md:flex-col md:items-end md:gap-2.5">
               <a
                 href={buildWhatsAppUrl()}
                 target="_blank"

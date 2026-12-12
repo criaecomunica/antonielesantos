@@ -85,7 +85,7 @@ export function EntryPortal() {
   };
 
   const buttonClasses =
-    "group relative flex w-full items-center justify-center rounded-full bg-taupe px-11 sm:px-12 py-4 sm:py-4.5 text-xs sm:text-[13px] font-medium uppercase tracking-[0.18em] text-branco shadow-[0_12px_30px_-14px_rgba(62,47,38,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-taupe-escuro focus-visible:bg-taupe-escuro";
+    "group relative flex w-full items-center justify-center rounded-full bg-taupe px-10 sm:px-12 py-3.5 sm:py-4.5 text-[11px] sm:text-[13px] font-medium uppercase tracking-[0.14em] sm:tracking-[0.18em] text-branco shadow-[0_12px_30px_-14px_rgba(62,47,38,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-taupe-escuro focus-visible:bg-taupe-escuro";
 
   return (
     <AnimatePresence>
@@ -125,12 +125,12 @@ export function EntryPortal() {
               initial={prefersReduced ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.75, delay: 0.05, ease: PORTAL_EASE }}
-              className="mb-10 sm:mb-12"
+              className="mb-8 sm:mb-12"
             >
               <img
                 src="/brand/logo-empilhada-taupe.png"
                 alt="Antoniele Santos Beauty Studio"
-                className="mx-auto h-28 w-auto sm:h-36 object-contain"
+                className="mx-auto h-24 w-auto sm:h-36 object-contain"
               />
             </motion.div>
 
@@ -163,7 +163,7 @@ export function EntryPortal() {
                     <span>{option.title}</span>
                     <ArrowRight
                       aria-hidden="true"
-                      className="absolute right-5 h-4 w-4 opacity-85 transition-transform duration-300 group-hover:translate-x-1"
+                      className="absolute right-4 sm:right-5 h-4 w-4 opacity-85 transition-transform duration-300 group-hover:translate-x-1"
                     />
                   </motion.a>
                 ) : (
@@ -183,7 +183,7 @@ export function EntryPortal() {
                     <span>{option.title}</span>
                     <ArrowRight
                       aria-hidden="true"
-                      className="absolute right-5 h-4 w-4 opacity-85 transition-transform duration-300 group-hover:translate-x-1"
+                      className="absolute right-4 sm:right-5 h-4 w-4 opacity-85 transition-transform duration-300 group-hover:translate-x-1"
                     />
                   </motion.button>
                 )
