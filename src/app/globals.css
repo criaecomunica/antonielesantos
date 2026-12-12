@@ -108,8 +108,27 @@ body {
   display: none;
 }
 
+@keyframes portalReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.portal-reveal {
+  animation: portalReveal 0.55s var(--ease-editorial) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .portal-reveal {
+    animation: none;
   }
 }

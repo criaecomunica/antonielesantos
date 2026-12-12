@@ -38,7 +38,12 @@ export function EntryPortal() {
       hash === "#curso" ||
       hash === "#sobre" ||
       hash === "#contato";
-    const alreadySeen = window.sessionStorage.getItem(SESSION_KEY) === "1";
+    let alreadySeen = false;
+    try {
+      alreadySeen = window.sessionStorage.getItem(SESSION_KEY) === "1";
+    } catch {
+      alreadySeen = false;
+    }
 
     if (hasSectionHash || alreadySeen) {
       setIsVisible(false);
@@ -62,6 +67,7 @@ export function EntryPortal() {
     } catch {
       // Ignora caso sessionStorage esteja indisponível
     }
+    document.body.style.overflow = "";
     setIsVisible(false);
   };
 
@@ -77,11 +83,11 @@ export function EntryPortal() {
       if (el) {
         el.scrollIntoView({ behavior: "smooth", block: "start" });
       }
-    }, 280);
+    }, 180);
   };
 
   const buttonClasses =
-    "group relative flex w-full items-center justify-center rounded-full bg-taupe px-10 sm:px-12 py-3.5 sm:py-4.5 text-[11px] sm:text-[13px] font-medium uppercase tracking-[0.14em] sm:tracking-[0.18em] text-branco shadow-[0_12px_30px_-14px_rgba(62,47,38,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-taupe-escuro focus-visible:bg-taupe-escuro";
+    "portal-reveal group relative flex w-full items-center justify-center rounded-full bg-taupe px-10 sm:px-12 py-3.5 sm:py-4.5 text-[11px] sm:text-[13px] font-medium uppercase tracking-[0.14em] sm:tracking-[0.18em] text-branco shadow-[0_12px_30px_-14px_rgba(62,47,38,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-taupe-escuro focus-visible:bg-taupe-escuro";
 
   return (
     <AnimatePresence>
@@ -96,11 +102,11 @@ export function EntryPortal() {
               ? { opacity: 0 }
               : {
                   opacity: 0,
-                  y: -14,
-                  transition: { duration: 0.55, ease: PORTAL_EASE },
+                  y: -12,
+                  transition: { duration: 0.3, ease: PORTAL_EASE },
                 }
           }
-          className="fixed inset-0 z-50 flex min-h-dvh w-full items-center justify-center overflow-y-auto bg-gradient-to-b from-offwhite via-nude/90 to-nude px-5 py-8 sm:px-10 sm:py-12"
+          className="fixed inset-0 z-50 flex min-h-screen min-h-dvh w-full items-center justify-center overflow-y-auto bg-gradient-to-b from-offwhite via-nude/90 to-nude px-5 py-8 sm:px-10 sm:py-12"
         >
           {/* Presença fotográfica sutil e discreta ao fundo no desktop mantendo espaço negativo */}
           <div
@@ -117,35 +123,27 @@ export function EntryPortal() {
 
           {/* Conteúdo Central: Logo + 3 Botões Marrons */}
           <div className="relative z-10 mx-auto flex w-full max-w-md flex-col items-center text-center">
-            <motion.div
-              initial={prefersReduced ? false : { opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.75, delay: 0.05, ease: PORTAL_EASE }}
-              className="mb-8 sm:mb-12"
+            <div
+              className="portal-reveal mb-8 sm:mb-12"
+              style={{ animationDelay: "0.04s" }}
             >
               <img
                 src="/brand/logo-empilhada-taupe.png"
                 alt="Antoniele Santos Beauty Studio"
                 className="mx-auto h-24 w-auto sm:h-36 object-contain"
               />
-            </motion.div>
+            </div>
 
             <nav
               aria-label="Escolha como deseja começar"
               className="flex w-full flex-col gap-3.5 sm:gap-4"
             >
               {ENTRY_OPTIONS.map((option, idx) => (
-                <motion.button
+                <button
                   key={option.target}
                   type="button"
                   onClick={() => handleEnter(option.target)}
-                  initial={prefersReduced ? false : { opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    duration: 0.5,
-                    delay: 0.25 + idx * 0.1,
-                    ease: PORTAL_EASE,
-                  }}
+                  style={{ animationDelay: `${0.16 + idx * 0.08}s` }}
                   className={buttonClasses}
                 >
                   <span>{option.title}</span>
@@ -153,7 +151,7 @@ export function EntryPortal() {
                     aria-hidden="true"
                     className="absolute right-4 sm:right-5 h-4 w-4 opacity-85 transition-transform duration-300 group-hover:translate-x-1"
                   />
-                </motion.button>
+                </button>
               ))}
             </nav>
           </div>
