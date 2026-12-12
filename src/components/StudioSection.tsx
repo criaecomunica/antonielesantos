@@ -5,12 +5,15 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
   ArrowUpRight,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
 import {
+  STUDIO_CATEGORIES,
   STUDIO_CONTENT,
   buildWhatsAppUrl,
+  type ServiceCategoryId,
   type ServiceItem,
 } from "@/data/site-config";
 import { trackConversion } from "@/lib/analytics";
@@ -47,6 +50,18 @@ export function StudioSection() {
     });
   }, []);
 
+  const servicesWithIndex = useMemo(
+    () =>
+      STUDIO_CONTENT.services.map((service, idx) => ({
+        service,
+        serviceIndex: idx,
+      })),
+    []
+  );
+
+  const [openCategory, setOpenCategory] = useState<ServiceCategoryId | null>(
+    null
+  );
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
   const [direction, setDirection] = useState(1);
 
@@ -74,6 +89,24 @@ export function StudioSection() {
       setActiveSlideIndex(targetSlideIndex);
     },
     [activeSlideIndex, slides]
+  );
+
+  const handleToggleCategory = useCallback(
+    (categoryId: ServiceCategoryId) => {
+      setOpenCategory((prev) => {
+        const next = prev === categoryId ? null : categoryId;
+        if (next) {
+          const firstServiceIndex = STUDIO_CONTENT.services.findIndex(
+            (s) => s.category === next
+          );
+          if (firstServiceIndex !== -1) {
+            handleSelectService(firstServiceIndex);
+          }
+        }
+        return next;
+      });
+    },
+    [handleSelectService]
   );
 
   const handleNext = useCallback(() => {
@@ -110,6 +143,12 @@ export function StudioSection() {
     }
   };
 
+  const openCategoryServices = openCategory
+    ? servicesWithIndex.filter(
+        ({ service }) => service.category === openCategory
+      )
+    : [];
+
   return (
     <section
       id="studio"
@@ -117,7 +156,7 @@ export function StudioSection() {
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 gap-7 sm:gap-10 lg:grid-cols-12 lg:gap-12 lg:items-center">
-          {/* COLUNA ESQUERDA — Título + Seletor (chips no mobile, lista no desktop) */}
+          {/* COLUNA ESQUERDA — Título + 3 Categorias Clicáveis */}
           <div className="lg:col-span-6 space-y-5 sm:space-y-8">
             <Reveal>
               <p className="editorial-eyebrow text-taupe">
@@ -133,79 +172,161 @@ export function StudioSection() {
               </p>
             </Reveal>
 
-            {/* Seletor horizontal compacto no mobile — mantém a foto visível logo abaixo */}
-            <div
-              role="listbox"
-              aria-label="Serviços do Studio Antoniele Santos"
-              className="lg:hidden -mx-5 px-5 flex items-center gap-2 overflow-x-auto no-scrollbar snap-x pb-1"
-            >
-              {STUDIO_CONTENT.services.map((service, idx) => {
-                const isSelected = idx === activeServiceIndex;
-                return (
-                  <button
-                    key={service.id}
-                    type="button"
-                    role="option"
-                    aria-selected={isSelected}
-                    onClick={() => handleSelectService(idx)}
-                    className={`snap-start inline-flex shrink-0 items-center rounded-full px-4 py-2 text-xs transition-all duration-200 ${
-                      isSelected
-                        ? "bg-taupe text-branco font-medium shadow-xs"
-                        : "border border-taupe-borda/70 bg-nude/55 text-cacau/85 hover:bg-nude"
-                    }`}
-                  >
-                    <span className="whitespace-nowrap">{service.title}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <Reveal delay={0.08} className="hidden lg:block">
+            {/* Seletor por categorias no Mobile — revela os procedimentos ao clicar */}
+            <div className="lg:hidden space-y-3">
               <div
-                role="listbox"
-                aria-label="Serviços do Studio Antoniele Santos"
-                className="space-y-1"
+                role="tablist"
+                aria-label="Categorias de serviços"
+                className="flex flex-wrap items-center gap-2"
               >
-                {STUDIO_CONTENT.services.map((service, idx) => {
-                  const isSelected = idx === activeServiceIndex;
+                {STUDIO_CATEGORIES.map((cat) => {
+                  const isOpen = openCategory === cat.id;
                   return (
                     <button
-                      key={service.id}
+                      key={cat.id}
                       type="button"
-                      role="option"
-                      aria-selected={isSelected}
-                      onClick={() => handleSelectService(idx)}
-                      className={`group relative flex w-full items-center justify-between gap-4 rounded-2xl py-2.5 px-4 text-left transition-all duration-300 ${
-                        isSelected
-                          ? "bg-nude/85 border border-taupe-borda/70"
-                          : "border border-transparent hover:bg-nude/45"
+                      role="tab"
+                      aria-expanded={isOpen}
+                      aria-selected={isOpen}
+                      onClick={() => handleToggleCategory(cat.id)}
+                      className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs uppercase tracking-[0.16em] transition-all duration-200 ${
+                        isOpen
+                          ? "bg-taupe text-branco font-medium shadow-xs"
+                          : "border border-taupe-borda/70 bg-nude/55 text-cacau hover:bg-nude"
                       }`}
                     >
-                      <span
-                        className={`text-sm sm:text-base transition-all duration-300 ${
-                          isSelected
-                            ? "font-medium text-cacau translate-x-0.5"
-                            : "font-normal text-cacau/80 group-hover:text-cacau group-hover:translate-x-0.5"
-                        }`}
-                      >
-                        {service.title}
-                      </span>
-
-                      <ArrowRight
-                        className={`h-4 w-4 shrink-0 transition-all duration-300 ${
-                          isSelected
-                            ? "text-taupe translate-x-0.5"
-                            : "text-taupe-suave opacity-65 group-hover:text-taupe group-hover:opacity-100 group-hover:translate-x-1"
+                      <span>{cat.label}</span>
+                      <ChevronDown
+                        className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                          isOpen ? "rotate-180" : ""
                         }`}
                       />
                     </button>
                   );
                 })}
               </div>
+
+              {openCategoryServices.length > 0 ? (
+                <div
+                  role="listbox"
+                  aria-label="Procedimentos da categoria selecionada"
+                  className="-mx-5 px-5 flex items-center gap-2 overflow-x-auto no-scrollbar snap-x pb-1"
+                >
+                  {openCategoryServices.map(({ service, serviceIndex }) => {
+                    const isSelected = serviceIndex === activeServiceIndex;
+                    return (
+                      <button
+                        key={service.id}
+                        type="button"
+                        role="option"
+                        aria-selected={isSelected}
+                        onClick={() => handleSelectService(serviceIndex)}
+                        className={`snap-start inline-flex shrink-0 items-center rounded-full px-4 py-2 text-xs transition-all duration-200 ${
+                          isSelected
+                            ? "bg-taupe-escuro text-branco font-medium"
+                            : "border border-taupe-borda/60 bg-offwhite text-cacau/85 hover:bg-nude/50"
+                        }`}
+                      >
+                        <span className="whitespace-nowrap">
+                          {service.title}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              ) : null}
+            </div>
+
+            {/* Acordeão compacto com 3 categorias no Desktop */}
+            <Reveal delay={0.08} className="hidden lg:block">
+              <div className="space-y-3">
+                {STUDIO_CATEGORIES.map((cat) => {
+                  const isOpen = openCategory === cat.id;
+                  const catServices = servicesWithIndex.filter(
+                    ({ service }) => service.category === cat.id
+                  );
+
+                  return (
+                    <div
+                      key={cat.id}
+                      className={`overflow-hidden rounded-3xl border transition-colors duration-300 ${
+                        isOpen
+                          ? "border-taupe/70 bg-nude/45"
+                          : "border-taupe-borda/60 bg-offwhite hover:border-taupe-borda"
+                      }`}
+                    >
+                      <button
+                        type="button"
+                        aria-expanded={isOpen}
+                        aria-controls={`studio-cat-${cat.id}`}
+                        onClick={() => handleToggleCategory(cat.id)}
+                        className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
+                      >
+                        <span className="font-editorial text-xl text-cacau">
+                          {cat.label}
+                        </span>
+                        <ChevronDown
+                          className={`h-4.5 w-4.5 shrink-0 text-taupe transition-transform duration-300 ${
+                            isOpen ? "rotate-180" : ""
+                          }`}
+                        />
+                      </button>
+
+                      {isOpen ? (
+                        <div
+                          id={`studio-cat-${cat.id}`}
+                          role="listbox"
+                          aria-label={`Procedimentos de ${cat.label}`}
+                          className="border-t border-taupe-borda/45 bg-offwhite/85 px-2.5 py-2 space-y-1"
+                        >
+                          {catServices.map(({ service, serviceIndex }) => {
+                            const isSelected =
+                              serviceIndex === activeServiceIndex;
+                            return (
+                              <button
+                                key={service.id}
+                                type="button"
+                                role="option"
+                                aria-selected={isSelected}
+                                onClick={() =>
+                                  handleSelectService(serviceIndex)
+                                }
+                                className={`group flex w-full items-center justify-between gap-4 rounded-2xl py-2.5 px-3.5 text-left transition-all duration-200 ${
+                                  isSelected
+                                    ? "bg-nude/85 border border-taupe-borda/70"
+                                    : "border border-transparent hover:bg-nude/45"
+                                }`}
+                              >
+                                <span
+                                  className={`text-sm transition-all duration-200 ${
+                                    isSelected
+                                      ? "font-medium text-cacau translate-x-0.5"
+                                      : "font-normal text-cacau/80 group-hover:text-cacau group-hover:translate-x-0.5"
+                                  }`}
+                                >
+                                  {service.title}
+                                </span>
+
+                                <ArrowRight
+                                  className={`h-4 w-4 shrink-0 transition-all duration-200 ${
+                                    isSelected
+                                      ? "text-taupe translate-x-0.5"
+                                      : "text-taupe-suave opacity-65 group-hover:text-taupe group-hover:opacity-100 group-hover:translate-x-1"
+                                  }`}
+                                />
+                              </button>
+                            );
+                          })}
+                        </div>
+                      ) : null}
+                    </div>
+                  );
+                })}
+              </div>
             </Reveal>
           </div>
 
-          {/* COLUNA DIREITA — Carrossel Compacto de Fotografias */}
+          {/* COLUNA DIREITA — Carrossel Limpo de Fotografias */}
           <div className="lg:col-span-6 flex justify-center lg:justify-end">
             <Reveal delay={0.12} className="w-full max-w-[480px]">
               <div className="rounded-[1.75rem] sm:rounded-[2rem] border border-taupe-borda/60 bg-nude/45 p-3 sm:p-4 shadow-[0_20px_50px_-30px_rgba(62,47,38,0.16)]">

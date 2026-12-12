@@ -1,3 +1,5 @@
+export type ServiceCategoryId = "unhas" | "sobrancelha" | "cilios";
+
 export interface ServiceImage {
   src: string;
   alt: string;
@@ -5,6 +7,7 @@ export interface ServiceImage {
 
 export interface ServiceItem {
   id: string;
+  category: ServiceCategoryId;
   number: string;
   title: string;
   description: string;
@@ -14,6 +17,15 @@ export interface ServiceItem {
   images?: ServiceImage[];
   whatsappMessage: string;
 }
+
+export const STUDIO_CATEGORIES: {
+  id: ServiceCategoryId;
+  label: string;
+}[] = [
+  { id: "unhas", label: "Unhas" },
+  { id: "sobrancelha", label: "Sobrancelha" },
+  { id: "cilios", label: "Cílios" },
+];
 
 export interface CourseModule {
   id: string;
@@ -149,6 +161,7 @@ export const STUDIO_CONTENT: {
   services: [
     {
       id: "alongamento",
+      category: "unhas",
       number: "01",
       title: "Alongamento",
       description:
@@ -160,6 +173,7 @@ export const STUDIO_CONTENT: {
     },
     {
       id: "alinhamento-lamina",
+      category: "unhas",
       number: "02",
       title: "Alinhamento de lâmina",
       description:
@@ -171,6 +185,7 @@ export const STUDIO_CONTENT: {
     },
     {
       id: "esmaltacao-gel",
+      category: "unhas",
       number: "03",
       title: "Esmaltação em gel Manicure e pedicure",
       description:
@@ -193,6 +208,7 @@ export const STUDIO_CONTENT: {
     },
     {
       id: "manicure-pedicure-tradicional",
+      category: "unhas",
       number: "04",
       title: "Manicure e pedicure Tradicional",
       description:
@@ -204,6 +220,7 @@ export const STUDIO_CONTENT: {
     },
     {
       id: "design-sobrancelhas",
+      category: "sobrancelha",
       number: "05",
       title: "Design de sobrancelhas",
       description:
@@ -215,6 +232,7 @@ export const STUDIO_CONTENT: {
     },
     {
       id: "design-henna",
+      category: "sobrancelha",
       number: "06",
       title: "Design de sobrancelhas com henna",
       description:
@@ -226,6 +244,7 @@ export const STUDIO_CONTENT: {
     },
     {
       id: "design-tintura",
+      category: "sobrancelha",
       number: "07",
       title: "Design de sobrancelhas com tintura",
       description:
@@ -237,6 +256,7 @@ export const STUDIO_CONTENT: {
     },
     {
       id: "brow-lamination",
+      category: "sobrancelha",
       number: "08",
       title: "Brow Lamination",
       description:
@@ -248,6 +268,7 @@ export const STUDIO_CONTENT: {
     },
     {
       id: "lash-lifting",
+      category: "cilios",
       number: "09",
       title: "Lash Lifting",
       description:
@@ -259,6 +280,7 @@ export const STUDIO_CONTENT: {
     },
     {
       id: "depilacao-buco",
+      category: "sobrancelha",
       number: "10",
       title: "Depilação de buço com cera quente",
       description: "Remoção dos pelos da região do buço.",
@@ -269,6 +291,7 @@ export const STUDIO_CONTENT: {
     },
     {
       id: "depilacao-facial",
+      category: "sobrancelha",
       number: "11",
       title: "Depilação facial com cera quente",
       description:
@@ -280,6 +303,7 @@ export const STUDIO_CONTENT: {
     },
     {
       id: "extensao-cilios",
+      category: "cilios",
       number: "12",
       title: "Extensão de cílios",
       description:
